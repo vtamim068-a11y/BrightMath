@@ -1,0 +1,3215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrightMath — Smart Math &amp; Question Solver</title>
+  <meta name="description" content="Solve basic arithmetic, difficult mathematics, calculus, matrices, statistics, word problems, and world questions with step-by-step explanations." />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --border: #e2e8f0;
+      --secondary: #f1f5f9;
+      --primary: #ea580c;
+      --chart-1: #ea580c;
+      --chart-2: #2563eb;
+      --chart-3: #16a34a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f1117;
+        --card: #171b24;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --border: #2a3140;
+        --secondary: #222938;
+        --primary: #f97316;
+        --chart-1: #fb923c;
+        --chart-2: #60a5fa;
+        --chart-3: #4ade80;
+      }
+    }
+    /* Offline utility stylesheet matching BrightMath markup */
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    code, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .font-sans { font-family: inherit; }
+    .hidden, [hidden] { display: none !important; }
+    .block { display: block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .inline-grid { display: inline-grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .p-1 { padding: 0.25rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-1 { padding-inline: 0.25rem; }
+    .px-2 { padding-inline: 0.5rem; }
+    .px-2\.5 { padding-inline: 0.625rem; }
+    .px-3 { padding-inline: 0.75rem; }
+    .px-3\.5 { padding-inline: 0.875rem; }
+    .px-4 { padding-inline: 1rem; }
+    .px-5 { padding-inline: 1.25rem; }
+    .py-0\.5 { padding-block: 0.125rem; }
+    .py-1 { padding-block: 0.25rem; }
+    .py-1\.5 { padding-block: 0.375rem; }
+    .py-2 { padding-block: 0.5rem; }
+    .py-3 { padding-block: 0.75rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pl-4 { padding-left: 1rem; }
+    .pl-5 { padding-left: 1.25rem; }
+    .mr-1 { margin-right: 0.25rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .w-full { width: 100%; }
+    .w-3 { width: 0.75rem; }
+    .h-3 { height: 0.75rem; }
+    .w-8 { width: 2rem; }
+    .h-8 { height: 2rem; }
+    .w-9 { width: 2.25rem; }
+    .w-11 { width: 2.75rem; }
+    .h-11 { height: 2.75rem; }
+    .w-16 { width: 4rem; }
+    .w-28 { width: 7rem; }
+    .min-w-0 { min-width: 0; }
+    .min-h-\[18px\] { min-height: 18px; }
+    .min-h-\[36px\] { min-height: 36px; }
+    .min-h-\[38px\] { min-height: 38px; }
+    .min-h-\[48px\] { min-height: 48px; }
+    .min-h-\[54px\] { min-height: 54px; }
+    .max-h-\[280px\] { max-height: 280px; }
+    .max-h-\[380px\] { max-height: 380px; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--border); }
+    .border-0 { border: 0; }
+    .border-b { border-bottom: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .bg-transparent { background-color: transparent; }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .text-white { color: #ffffff; }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-xs { font-size: 0.75rem; line-height: 1.4; }
+    .text-sm { font-size: 0.875rem; line-height: 1.45; }
+    .text-base { font-size: 1rem; line-height: 1.5; }
+    .text-lg { font-size: 1.125rem; line-height: 1.4; }
+    .text-2xl { font-size: 1.5rem; line-height: 1.25; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .tracking-tight { letter-spacing: -0.02em; }
+    .leading-none { line-height: 1; }
+    .leading-tight { line-height: 1.25; }
+    .leading-relaxed { line-height: 1.6; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .break-all { word-break: break-all; }
+    .break-words { overflow-wrap: anywhere; }
+    .list-disc { list-style-type: disc; }
+    .list-decimal { list-style-type: decimal; }
+    .cursor-pointer { cursor: pointer; }
+    .resize-y { resize: vertical; }
+    .accent-\[\#ea580c\] { accent-color: #ea580c; }
+    .transition-colors { transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease; }
+    .transition-opacity { transition: opacity 0.15s ease; }
+    .hover\:bg-\[var\(--secondary\)\]:hover { background-color: var(--secondary); }
+    .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    ul, ol { margin: 0; }
+    h1, h2, p { margin: 0; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:col-span-2 { grid-column: span 2 / span 2; }
+      .sm\:max-w-\[240px\] { max-width: 240px; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:text-xl { font-size: 1.25rem; }
+      .sm\:text-3xl { font-size: 1.875rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+  <style>
+    /* Base layout & accessibility rules without overriding host theme tokens */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-block-size: 100dvb;
+      line-height: 1.5;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-size: 14px;
+    }
+
+    /* Native modal dialog scroll containment & backdrop */
+    dialog:modal {
+      overscroll-behavior: contain;
+      max-inline-size: min(520px, calc(100dvw - 2rem));
+      inline-size: 100%;
+      padding: 0;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Anchor-positioned animated tab underline with fallback */
+    .tiger-tablist {
+      position: relative;
+      display: flex;
+      gap: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      border-block-end: 1px solid var(--border);
+    }
+    .tiger-tablist::-webkit-scrollbar { display: none; }
+
+    .tiger-tab {
+      position: relative;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 0.7rem 0.95rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted-foreground);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-block-size: 42px;
+      transition: color 0.15s ease;
+    }
+    .tiger-tab:hover { color: var(--foreground); }
+    .tiger-tab[aria-selected="true"] {
+      color: var(--foreground);
+      font-weight: 600;
+      anchor-name: --tiger-active-tab;
+    }
+    .tiger-tab:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+      border-radius: 0.5rem;
+    }
+
+    @supports (position-anchor: --tiger-active-tab) {
+      .tiger-tablist::before {
+        content: '';
+        position: absolute;
+        position-anchor: --tiger-active-tab;
+        inset-block-end: 0;
+        inset-inline-start: anchor(self-start);
+        inset-inline-end: anchor(self-end);
+        block-size: 2.5px;
+        border-radius: 999px;
+        background: #ea580c;
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .tiger-tablist::before {
+          transition: inset 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+      }
+      @media (forced-colors: active) {
+        .tiger-tablist::before { background: CanvasText; }
+      }
+    }
+
+    @supports not (position-anchor: --tiger-active-tab) {
+      .tiger-tab[aria-selected="true"] {
+        border-block-end: 2.5px solid #ea580c;
+      }
+    }
+
+    /* Container-aware layouts */
+    .app-shell {
+      container: shell / inline-size;
+      inline-size: 100%;
+      max-inline-size: 1200px;
+      margin-inline: auto;
+      padding: 1rem;
+    }
+    @container shell (inline-size > 720px) {
+      .ask-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 290px;
+        gap: 1.25rem;
+        align-items: start;
+      }
+      .calc-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+        gap: 1.25rem;
+        align-items: start;
+      }
+    }
+    @container shell (inline-size <= 720px) {
+      .ask-layout, .calc-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+
+    /* Tiger emblem subtle solve pulse */
+    @keyframes tiger-roar {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.09) rotate(-4deg); }
+      60% { transform: scale(1.09) rotate(4deg); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .tiger-solving { animation: tiger-roar 0.55s ease; }
+      .panel-enter { animation: panel-fade 0.2s ease-out; }
+      @keyframes panel-fade {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+
+    /* Calculator buttons */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+    .calc-btn {
+      min-block-size: 46px;
+      border-radius: 0.65rem;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: transform 0.08s ease, background-color 0.12s ease;
+    }
+    .calc-btn:hover { background: var(--secondary); }
+    .calc-btn:active { transform: scale(0.96); }
+    .calc-btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .calc-btn-fn {
+      font-size: 0.78rem;
+      color: var(--muted-foreground);
+    }
+    .calc-btn-op {
+      color: #ea580c;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .calc-btn-eq {
+      background: #ea580c;
+      color: #ffffff;
+      border-color: #c2410c;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .calc-btn-eq:hover { background: #c2410c; }
+
+    /* Sub-tabs inside Advanced Math Lab */
+    .pill-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill-btn {
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--muted-foreground);
+      cursor: pointer;
+      min-block-size: 36px;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .pill-btn:hover { color: var(--foreground); }
+    .pill-btn[aria-pressed="true"] {
+      background: #ea580c;
+      color: #ffffff;
+      border-color: #ea580c;
+    }
+    .pill-btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Inputs & scrollbars */
+    .tiger-input {
+      background: var(--background);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.9rem;
+      inline-size: 100%;
+      min-inline-size: 0;
+    }
+    .tiger-input::placeholder { color: var(--placeholder, var(--muted-foreground)); }
+    .tiger-input:focus {
+      outline: 2px solid #ea580c;
+      outline-offset: 0;
+      border-color: transparent;
+    }
+
+    .matrix-cell {
+      inline-size: 100%;
+      min-inline-size: 56px;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      padding: 0.45rem 0.3rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 0.875rem;
+    }
+
+    canvas.graph-canvas {
+      display: block;
+      inline-size: 100%;
+      block-size: 360px;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+      cursor: crosshair;
+      touch-action: none;
+    }
+    @media (max-width: 640px) {
+      canvas.graph-canvas { block-size: 290px; }
+    }
+
+    .scrollable-box {
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+      overscroll-behavior: contain;
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="tigerMascot" class="shrink-0 w-11 h-11 rounded-xl flex items-center justify-center border border-[var(--border)] bg-[var(--card)]" aria-hidden="true">
+          <!-- Custom Inline SVG Tiger Emblem -->
+          <svg viewBox="0 0 64 64" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="15" cy="17" r="8" fill="#ea580c"/>
+            <circle cx="15" cy="17" r="4" fill="#fde68a"/>
+            <circle cx="49" cy="17" r="8" fill="#ea580c"/>
+            <circle cx="49" cy="17" r="4" fill="#fde68a"/>
+            <ellipse cx="32" cy="34" rx="22" ry="20" fill="#f97316"/>
+            <path d="M16 41c4 9 11 12 16 12s12-3 16-12c-5 2-10-1-16-1s-11 3-16 1Z" fill="#fef3c7"/>
+            <!-- Tiger forehead stripes -->
+            <path d="M32 14v8M26 16l2.5 5M38 16l-2.5 5" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Cheek stripes -->
+            <path d="M11 30l7 2M10 36l7 0.5M53 30l-7 2M54 36l-7 0.5" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Eyes -->
+            <ellipse cx="23.5" cy="31" rx="3.2" ry="3.5" fill="#1c1917"/>
+            <circle cx="24.5" cy="29.8" r="1.1" fill="#ffffff"/>
+            <ellipse cx="40.5" cy="31" rx="3.2" ry="3.5" fill="#1c1917"/>
+            <circle cx="41.5" cy="29.8" r="1.1" fill="#ffffff"/>
+            <!-- Nose & smile -->
+            <path d="M28 38.5h8l-4 4.5-4-4.5Z" fill="#1c1917"/>
+            <path d="M32 43c0 2.5-2.5 4.2-5 3.6M32 43c0 2.5 2.5 4.2 5 3.6" stroke="#1c1917" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight">BrightMath</h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">Arithmetic, difficult math, science &amp; world questions — step by step</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="angleToggleHeader" type="button" class="pill-btn font-mono text-xs" title="Toggle angle unit between Degrees and Radians">
+          DEG
+        </button>
+        <button id="openSettingsBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-medium cursor-pointer min-h-[36px]">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span>Settings</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Primary Tab Navigation -->
+    <nav aria-label="Solver modes" class="mb-4">
+      <div role="tablist" aria-label="BrightMath Sections" class="tiger-tablist">
+        <button role="tab" type="button" id="tab-ask" aria-selected="true" aria-controls="panel-ask" class="tiger-tab">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8-4.9-3.6h6.1Z"/></svg>
+          Ask BrightMath
+        </button>
+        <button role="tab" type="button" id="tab-calc" aria-selected="false" aria-controls="panel-calc" tabindex="-1" class="tiger-tab">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/><line x1="8" y1="15" x2="8" y2="15.01"/><line x1="12" y1="15" x2="12" y2="15.01"/><line x1="16" y1="15" x2="16" y2="18"/></svg>
+          Calculator
+        </button>
+        <button role="tab" type="button" id="tab-lab" aria-selected="false" aria-controls="panel-lab" tabindex="-1" class="tiger-tab">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M4 15l4-6 4 3 4-7 4 6"/></svg>
+          Math Lab
+        </button>
+        <button role="tab" type="button" id="tab-graph" aria-selected="false" aria-controls="panel-graph" tabindex="-1" class="tiger-tab">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="3" x2="3" y2="21"/><line x1="3" y1="21" x2="21" y2="21"/><path d="M5 17c3-8 6-10 9-4s4 2 6-6"/></svg>
+          Graph Plotter
+        </button>
+        <button role="tab" type="button" id="tab-ref" aria-selected="false" aria-controls="panel-ref" tabindex="-1" class="tiger-tab">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Units &amp; Formulas
+        </button>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Live region for screen readers -->
+      <div id="liveStatus" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+      <!-- ==================== TAB 1: ASK TIGER ==================== -->
+      <section role="tabpanel" id="panel-ask" aria-labelledby="tab-ask" class="panel-enter">
+        <div class="ask-layout">
+          <div class="space-y-4 min-w-0">
+            <!-- Prompt Box -->
+            <form id="askForm" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <label for="askInput" class="text-sm font-semibold">Ask any math problem or world question</label>
+                <span id="engineBadge" class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">Offline Engine</span>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <textarea id="askInput" rows="2" class="tiger-input flex-1 resize-y min-h-[54px]" placeholder="Try: solve 2x^2 - 5x - 3 = 0, derivative of x^3*sin(x), 15% of 480, or what is photosynthesis?"></textarea>
+                <button type="submit" id="solveBtn" class="px-5 py-3 rounded-xl font-semibold text-sm text-white shrink-0 cursor-pointer min-h-[48px] transition-opacity hover:opacity-90" style="background:#ea580c">
+                  Solve It
+                </button>
+              </div>
+              <!-- Quick Try Chips -->
+              <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                <span class="text-xs text-[var(--muted-foreground)] mr-1">Try:</span>
+                <button type="button" class="quick-q pill-btn text-xs" data-q="987654321987654321 + 123456789123456789">Huge Sum</button>
+                <button type="button" class="quick-q pill-btn text-xs" data-q="solve 2x^2 - 5x - 3 = 0">Quadratic</button>
+                <button type="button" class="quick-q pill-btn text-xs" data-q="solve 3x + 2y = 12, x - y = -1">2×2 System</button>
+                <button type="button" class="quick-q pill-btn text-xs" data-q="derivative of x^3 + 4*sin(x) - 2*x">Derivative</button>
+                <button type="button" class="quick-q pill-btn text-xs" data-q="integrate x^2 + 3*x from 0 to 4">Integral</button>
+                <button type="button" class="quick-q pill-btn text-xs" data-q="prime factors of 360">Prime Factors</button>
+                <button type="button" class="quick-q pill-btn text-xs" data-q="If a train travels 180 km in 3 hours, what is its speed?">Word Problem</button>
+                <button type="button" class="quick-q pill-btn text-xs" data-q="what is a black hole?">Black Holes</button>
+              </div>
+            </form>
+
+            <!-- Active Solution Container -->
+            <div id="solutionContainer" class="space-y-3" aria-label="Solution output"></div>
+          </div>
+
+          <!-- Sidebar: Capabilities & History -->
+          <aside class="space-y-4 min-w-0">
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-sm font-semibold">Recent History</h2>
+                <button type="button" id="clearHistoryBtn" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer bg-transparent border-0 p-1">Clear</button>
+              </div>
+              <ul id="historyList" class="space-y-1.5 max-h-[280px] scrollable-box text-xs"></ul>
+            </div>
+
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2 text-xs">
+              <h2 class="text-sm font-semibold">What BrightMath Solves</h2>
+              <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+                <li><strong class="text-[var(--foreground)]">Arithmetic &amp; BigInt:</strong> add, subtract, multiply, divide, fractions, %, factorials, huge integers</li>
+                <li><strong class="text-[var(--foreground)]">Algebra:</strong> linear, quadratic (real &amp; complex), cubic, 2×2 systems, factoring</li>
+                <li><strong class="text-[var(--foreground)]">Calculus:</strong> symbolic derivatives, definite integrals, limits, tangent lines</li>
+                <li><strong class="text-[var(--foreground)]">Matrices &amp; Stats:</strong> determinants, inverses, eigenvalues, mean/median/std</li>
+                <li><strong class="text-[var(--foreground)]">Physics &amp; Geometry:</strong> speed, force, energy, circles, triangles, compound interest</li>
+                <li><strong class="text-[var(--foreground)]">World Questions:</strong> built-in encyclopedia + optional Wikipedia / Gemini API live mode in Settings</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: CALCULATOR ==================== -->
+      <section role="tabpanel" id="panel-calc" aria-labelledby="tab-calc" hidden class="panel-enter">
+        <div class="calc-layout">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <!-- Display -->
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+              <div id="calcExprDisplay" class="font-mono text-xs text-[var(--muted-foreground)] min-h-[18px] break-all text-right">0</div>
+              <div id="calcResultDisplay" class="font-mono text-2xl sm:text-3xl font-bold tabular-nums break-all text-right min-h-[38px]">0</div>
+              <div id="calcMetaDisplay" class="text-xs text-[var(--muted-foreground)] text-right min-h-[18px]"></div>
+            </div>
+
+            <!-- Keypad -->
+            <div class="calc-grid" id="calcKeypad" role="group" aria-label="Scientific calculator keypad">
+              <button type="button" class="calc-btn calc-btn-fn" data-val="sin(">sin</button>
+              <button type="button" class="calc-btn calc-btn-fn" data-val="cos(">cos</button>
+              <button type="button" class="calc-btn calc-btn-fn" data-val="tan(">tan</button>
+              <button type="button" class="calc-btn calc-btn-fn" data-val="ln(">ln</button>
+              <button type="button" class="calc-btn calc-btn-fn" data-val="log(">log</button>
+
+              <button type="button" class="calc-btn calc-btn-fn" data-val="sqrt(">√</button>
+              <button type="button" class="calc-btn calc-btn-fn" data-val="^">xʸ</button>
+              <button type="button" class="calc-btn calc-btn-fn" data-val="!">n!</button>
+              <button type="button" class="calc-btn calc-btn-fn" data-val="(">(</button>
+              <button type="button" class="calc-btn calc-btn-fn" data-val=")">)</button>
+
+              <button type="button" class="calc-btn calc-btn-fn" data-val="pi">π</button>
+              <button type="button" class="calc-btn" data-val="7">7</button>
+              <button type="button" class="calc-btn" data-val="8">8</button>
+              <button type="button" class="calc-btn" data-val="9">9</button>
+              <button type="button" class="calc-btn calc-btn-op" data-act="back" aria-label="Backspace">⌫</button>
+
+              <button type="button" class="calc-btn calc-btn-fn" data-val="e">e</button>
+              <button type="button" class="calc-btn" data-val="4">4</button>
+              <button type="button" class="calc-btn" data-val="5">5</button>
+              <button type="button" class="calc-btn" data-val="6">6</button>
+              <button type="button" class="calc-btn calc-btn-op" data-val="/">÷</button>
+
+              <button type="button" class="calc-btn calc-btn-fn" data-val="%">%</button>
+              <button type="button" class="calc-btn" data-val="1">1</button>
+              <button type="button" class="calc-btn" data-val="2">2</button>
+              <button type="button" class="calc-btn" data-val="3">3</button>
+              <button type="button" class="calc-btn calc-btn-op" data-val="*">×</button>
+
+              <button type="button" class="calc-btn calc-btn-op" data-act="clear">AC</button>
+              <button type="button" class="calc-btn" data-val="0">0</button>
+              <button type="button" class="calc-btn" data-val=".">.</button>
+              <button type="button" class="calc-btn calc-btn-op" data-val="-">−</button>
+              <button type="button" class="calc-btn calc-btn-op" data-val="+">+</button>
+
+              <button type="button" class="calc-btn calc-btn-fn" data-act="ans">ANS</button>
+              <button type="button" class="calc-btn calc-btn-fn" data-act="frac">a/b</button>
+              <button type="button" class="calc-btn calc-btn-fn" data-act="steps">Steps</button>
+              <button type="button" class="calc-btn calc-btn-eq col-span-2" data-act="eval">=</button>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Tip: You can type directly with your keyboard (Enter = evaluate, Backspace = delete, Escape = clear).</p>
+          </div>
+
+          <!-- Calculator Tape -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold">Calculation Tape</h2>
+              <button type="button" id="clearTapeBtn" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer bg-transparent border-0 p-1">Clear</button>
+            </div>
+            <ul id="calcTape" class="space-y-2 max-h-[380px] scrollable-box font-mono text-xs"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: ADVANCED MATH LAB ==================== -->
+      <section role="tabpanel" id="panel-lab" aria-labelledby="tab-lab" hidden class="panel-enter space-y-4">
+        <div class="pill-strip" role="group" aria-label="Math Lab Tools">
+          <button type="button" class="pill-btn lab-switch" data-lab="eq" aria-pressed="true">Equations &amp; Systems</button>
+          <button type="button" class="pill-btn lab-switch" data-lab="calc" aria-pressed="false">Calculus (d/dx, ∫, lim)</button>
+          <button type="button" class="pill-btn lab-switch" data-lab="matrix" aria-pressed="false">Matrix Lab</button>
+          <button type="button" class="pill-btn lab-switch" data-lab="stats" aria-pressed="false">Stats &amp; Number Theory</button>
+        </div>
+
+        <!-- Lab: Equations -->
+        <div id="lab-eq" class="lab-pane grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <h2 class="text-sm font-semibold">Polynomial Equation Solver (up to Cubic)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Enter coefficients for <code>ax³ + bx² + cx + d = 0</code> (set <code>a = 0</code> for quadratic or linear).</p>
+            <div class="grid grid-cols-4 gap-2">
+              <label class="text-xs space-y-1"><span class="text-[var(--muted-foreground)]">a (x³)</span><input id="polyA" type="number" step="any" value="0" class="tiger-input font-mono text-center" /></label>
+              <label class="text-xs space-y-1"><span class="text-[var(--muted-foreground)]">b (x²)</span><input id="polyB" type="number" step="any" value="2" class="tiger-input font-mono text-center" /></label>
+              <label class="text-xs space-y-1"><span class="text-[var(--muted-foreground)]">c (x)</span><input id="polyC" type="number" step="any" value="-5" class="tiger-input font-mono text-center" /></label>
+              <label class="text-xs space-y-1"><span class="text-[var(--muted-foreground)]">d</span><input id="polyD" type="number" step="any" value="-3" class="tiger-input font-mono text-center" /></label>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" id="solvePolyBtn" class="px-4 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer" style="background:#ea580c">Solve Equation</button>
+              <button type="button" id="plotPolyBtn" class="pill-btn text-xs">Plot Curve</button>
+            </div>
+            <div id="polyResult" class="text-xs space-y-2 pt-1"></div>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <h2 class="text-sm font-semibold">2×2 Linear System Solver</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Solve <code>a₁x + b₁y = c₁</code> and <code>a₂x + b₂y = c₂</code> using Cramer's rule.</p>
+            <div class="space-y-2">
+              <div class="grid grid-cols-3 gap-2">
+                <label class="text-xs space-y-1"><span class="text-[var(--muted-foreground)]">a₁ (x)</span><input id="sysA1" type="number" step="any" value="3" class="tiger-input font-mono text-center" /></label>
+                <label class="text-xs space-y-1"><span class="text-[var(--muted-foreground)]">b₁ (y)</span><input id="sysB1" type="number" step="any" value="2" class="tiger-input font-mono text-center" /></label>
+                <label class="text-xs space-y-1"><span class="text-[var(--muted-foreground)]">c₁</span><input id="sysC1" type="number" step="any" value="12" class="tiger-input font-mono text-center" /></label>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <label class="text-xs space-y-1"><span class="text-[var(--muted-foreground)]">a₂ (x)</span><input id="sysA2" type="number" step="any" value="1" class="tiger-input font-mono text-center" /></label>
+                <label class="text-xs space-y-1"><span class="text-[var(--muted-foreground)]">b₂ (y)</span><input id="sysB2" type="number" step="any" value="-1" class="tiger-input font-mono text-center" /></label>
+                <label class="text-xs space-y-1"><span class="text-[var(--muted-foreground)]">c₂</span><input id="sysC2" type="number" step="any" value="-1" class="tiger-input font-mono text-center" /></label>
+              </div>
+            </div>
+            <button type="button" id="solveSysBtn" class="px-4 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer" style="background:#ea580c">Solve System</button>
+            <div id="sysResult" class="text-xs space-y-2 pt-1"></div>
+          </div>
+        </div>
+
+        <!-- Lab: Calculus -->
+        <div id="lab-calc" class="lab-pane rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-4" hidden>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+            <label class="sm:col-span-2 text-xs space-y-1">
+              <span class="font-semibold">Function f(x)</span>
+              <input id="calcFuncInput" type="text" value="x^3 - 3*x + 2" class="tiger-input font-mono" placeholder="e.g. x^3 * sin(x)" />
+            </label>
+            <label class="text-xs space-y-1">
+              <span class="text-[var(--muted-foreground)]">Point / Lower a</span>
+              <input id="calcA" type="number" step="any" value="0" class="tiger-input font-mono" />
+            </label>
+            <label class="text-xs space-y-1">
+              <span class="text-[var(--muted-foreground)]">Upper b</span>
+              <input id="calcB" type="number" step="any" value="3" class="tiger-input font-mono" />
+            </label>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="doDerivBtn" class="px-4 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer" style="background:#ea580c">Derivative d/dx &amp; Tangent</button>
+            <button type="button" id="doIntegBtn" class="pill-btn text-xs">Definite Integral ∫[a,b]</button>
+            <button type="button" id="doLimitBtn" class="pill-btn text-xs">Limit as x → a</button>
+            <button type="button" id="doPlotCalcBtn" class="pill-btn text-xs">Plot f(x) &amp; f'(x)</button>
+          </div>
+          <div id="calculusResult" class="text-xs space-y-2"></div>
+        </div>
+
+        <!-- Lab: Matrix -->
+        <div id="lab-matrix" class="lab-pane rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-4" hidden>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold">Matrix Calculator</h2>
+            <div class="flex gap-1.5">
+              <button type="button" class="pill-btn mat-size-btn" data-size="2" aria-pressed="true">2×2</button>
+              <button type="button" class="pill-btn mat-size-btn" data-size="3" aria-pressed="false">3×3</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">Matrix A</div>
+              <div id="matrixAGrid" class="grid gap-1.5"></div>
+            </div>
+            <div class="space-y-2">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">Matrix B</div>
+              <div id="matrixBGrid" class="grid gap-1.5"></div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="mat-op-btn px-3 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer" data-op="detA" style="background:#ea580c">det(A)</button>
+            <button type="button" class="mat-op-btn pill-btn text-xs" data-op="invA">A⁻¹ Inverse</button>
+            <button type="button" class="mat-op-btn pill-btn text-xs" data-op="transA">Aᵀ Transpose</button>
+            <button type="button" class="mat-op-btn pill-btn text-xs" data-op="eigenA">Eigenvalues (2×2)</button>
+            <button type="button" class="mat-op-btn pill-btn text-xs" data-op="add">A + B</button>
+            <button type="button" class="mat-op-btn pill-btn text-xs" data-op="sub">A − B</button>
+            <button type="button" class="mat-op-btn pill-btn text-xs" data-op="mul">A × B</button>
+          </div>
+          <div id="matrixResult" class="text-xs space-y-2"></div>
+        </div>
+
+        <!-- Lab: Stats & Number Theory -->
+        <div id="lab-stats" class="lab-pane grid grid-cols-1 md:grid-cols-2 gap-4" hidden>
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <h2 class="text-sm font-semibold">Statistics Analyzer</h2>
+            <label class="text-xs space-y-1 block">
+              <span class="text-[var(--muted-foreground)]">Numbers (comma or space separated)</span>
+              <input id="statsInput" type="text" value="12, 15, 20, 22, 22, 25, 30, 34" class="tiger-input font-mono" />
+            </label>
+            <button type="button" id="runStatsBtn" class="px-4 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer" style="background:#ea580c">Analyze Data</button>
+            <div id="statsResult" class="text-xs space-y-3"></div>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <h2 class="text-sm font-semibold">Number Theory &amp; Combinatorics</h2>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="text-xs space-y-1"><span class="text-[var(--muted-foreground)]">Number n</span><input id="ntN" type="number" step="1" value="360" class="tiger-input font-mono" /></label>
+              <label class="text-xs space-y-1"><span class="text-[var(--muted-foreground)]">Second number m / r</span><input id="ntM" type="number" step="1" value="120" class="tiger-input font-mono" /></label>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="ntFactorsBtn" class="px-3 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer" style="background:#ea580c">Prime Factors</button>
+              <button type="button" id="ntGcdBtn" class="pill-btn text-xs">GCD &amp; LCM</button>
+              <button type="button" id="ntCombBtn" class="pill-btn text-xs">n!, nPr, nCr</button>
+            </div>
+            <div id="ntResult" class="text-xs space-y-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: GRAPH PLOTTER ==================== -->
+      <section role="tabpanel" id="panel-graph" aria-labelledby="tab-graph" hidden class="panel-enter space-y-4">
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 text-xs">
+              <span class="w-3 h-3 rounded-full shrink-0" style="background:var(--chart-1)"></span>
+              <span class="font-mono w-9 shrink-0 text-[var(--muted-foreground)]">f(x)=</span>
+              <input id="plotEq1" type="text" value="x^2 - 4" class="tiger-input font-mono py-1.5" />
+            </label>
+            <label class="flex items-center gap-2 text-xs">
+              <span class="w-3 h-3 rounded-full shrink-0" style="background:var(--chart-2)"></span>
+              <span class="font-mono w-9 shrink-0 text-[var(--muted-foreground)]">g(x)=</span>
+              <input id="plotEq2" type="text" value="2*sin(x)" class="tiger-input font-mono py-1.5" placeholder="optional" />
+            </label>
+            <label class="flex items-center gap-2 text-xs">
+              <span class="w-3 h-3 rounded-full shrink-0" style="background:var(--chart-3)"></span>
+              <span class="font-mono w-9 shrink-0 text-[var(--muted-foreground)]">h(x)=</span>
+              <input id="plotEq3" type="text" value="" class="tiger-input font-mono py-1.5" placeholder="e.g. x/2 + 1" />
+            </label>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="showDerivCheck" type="checkbox" class="accent-[#ea580c]" />
+                <span>Show f'(x)</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="showShadeCheck" type="checkbox" class="accent-[#ea580c]" />
+                <span>Shade ∫</span>
+              </label>
+              <input id="shadeA" type="number" step="any" value="-2" class="tiger-input font-mono py-1 w-16 text-center" aria-label="Integral lower bound" />
+              <span class="text-[var(--muted-foreground)]">to</span>
+              <input id="shadeB" type="number" step="any" value="2" class="tiger-input font-mono py-1 w-16 text-center" aria-label="Integral upper bound" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" id="plotDrawBtn" class="px-3.5 py-1.5 rounded-lg font-semibold text-white cursor-pointer" style="background:#ea580c">Plot</button>
+              <button type="button" id="zoomInBtn" class="pill-btn text-xs">Zoom +</button>
+              <button type="button" id="zoomOutBtn" class="pill-btn text-xs">Zoom −</button>
+              <button type="button" id="zoomResetBtn" class="pill-btn text-xs">Reset View</button>
+            </div>
+            <div id="graphReadout" class="font-mono tabular-nums text-[var(--muted-foreground)]">Drag to pan • Hover for (x, y)</div>
+          </div>
+
+          <canvas id="graphCanvas" class="graph-canvas" aria-label="Interactive 2D math function graph"></canvas>
+          <div id="graphStats" class="text-xs text-[var(--muted-foreground)]"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: UNITS & FORMULAS ==================== -->
+      <section role="tabpanel" id="panel-ref" aria-labelledby="tab-ref" hidden class="panel-enter space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Unit Converter -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <h2 class="text-sm font-semibold">Universal Unit Converter</h2>
+            <label class="text-xs space-y-1 block">
+              <span class="text-[var(--muted-foreground)]">Category</span>
+              <select id="unitCat" class="tiger-input">
+                <option value="length">Length (m, km, mi, ft, in, cm)</option>
+                <option value="mass">Mass (kg, g, lb, oz, t)</option>
+                <option value="temp">Temperature (°C, °F, K)</option>
+                <option value="time">Time (s, min, h, day, yr)</option>
+                <option value="speed">Speed (m/s, km/h, mph, knot)</option>
+                <option value="area">Area (m², km², ha, acre, ft²)</option>
+                <option value="volume">Volume (L, mL, m³, gal, cup)</option>
+                <option value="data">Data (B, KB, MB, GB, TB)</option>
+                <option value="energy">Energy (J, kJ, cal, kcal, kWh)</option>
+                <option value="angle">Angle (deg, rad, grad)</option>
+              </select>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-end">
+              <label class="text-xs space-y-1"><span class="text-[var(--muted-foreground)]">Value</span><input id="unitVal" type="number" step="any" value="100" class="tiger-input font-mono" /></label>
+              <label class="text-xs space-y-1"><span class="text-[var(--muted-foreground)]">From</span><select id="unitFrom" class="tiger-input"></select></label>
+              <label class="text-xs space-y-1"><span class="text-[var(--muted-foreground)]">To</span><select id="unitTo" class="tiger-input"></select></label>
+            </div>
+            <div id="unitOutput" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 font-mono text-base font-bold tabular-nums">—</div>
+          </div>
+
+          <!-- Number Base Converter -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <h2 class="text-sm font-semibold">Number Base Converter (CS)</h2>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="text-xs space-y-1"><span class="text-[var(--muted-foreground)]">Decimal (10)</span><input id="baseDec" type="text" value="255" class="tiger-input font-mono" /></label>
+              <label class="text-xs space-y-1"><span class="text-[var(--muted-foreground)]">Binary (2)</span><input id="baseBin" type="text" value="11111111" class="tiger-input font-mono" /></label>
+              <label class="text-xs space-y-1"><span class="text-[var(--muted-foreground)]">Octal (8)</span><input id="baseOct" type="text" value="377" class="tiger-input font-mono" /></label>
+              <label class="text-xs space-y-1"><span class="text-[var(--muted-foreground)]">Hex (16)</span><input id="baseHex" type="text" value="FF" class="tiger-input font-mono" /></label>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Edit any field to convert between bases instantly (supports BigInt for huge integers).</p>
+          </div>
+        </div>
+
+        <!-- Formula Library -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold">World Formula &amp; Reference Library</h2>
+            <input id="formulaSearch" type="search" placeholder="Search formulas..." class="tiger-input sm:max-w-[240px] py-1.5 text-xs" />
+          </div>
+          <div id="formulaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Native Modal Dialog for Settings (no redundant role/aria-modal) -->
+  <dialog id="settingsDialog" closedby="any" aria-labelledby="settingsTitle">
+    <div class="p-5 space-y-4">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+        <h1 id="settingsTitle" class="text-base font-bold">BrightMath Settings</h1>
+        <form method="dialog">
+          <button type="submit" value="close" aria-label="Close settings" class="w-8 h-8 rounded-lg hover:bg-[var(--secondary)] cursor-pointer bg-transparent border-0 text-[var(--foreground)] text-lg leading-none">×</button>
+        </form>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <div class="font-semibold text-[var(--foreground)]">Angle Unit</div>
+            <div class="text-[var(--muted-foreground)]">Applies to sin, cos, tan across calculator &amp; solver</div>
+          </div>
+          <select id="settingAngle" class="tiger-input w-28 py-1.5">
+            <option value="deg">Degrees</option>
+            <option value="rad">Radians</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <div class="font-semibold text-[var(--foreground)]">Decimal Precision</div>
+            <div class="text-[var(--muted-foreground)]">Significant digits for floating-point results</div>
+          </div>
+          <select id="settingPrecision" class="tiger-input w-28 py-1.5">
+            <option value="6">6 digits</option>
+            <option value="10" selected>10 digits</option>
+            <option value="14">14 digits</option>
+          </select>
+        </div>
+
+        <div class="pt-2 border-t border-[var(--border)] space-y-2">
+          <div class="font-semibold text-[var(--foreground)]">Optional Live AI &amp; Web Lookup</div>
+          <p class="text-[var(--muted-foreground)]">
+            BrightMath solves math, science, unit conversions, word problems, and 60+ core world topics 100% offline. For arbitrary open-world questions, you can enable live Wikipedia lookup or provide your own Gemini API key (stored only in this browser).
+          </p>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input id="settingWiki" type="checkbox" class="accent-[#ea580c]" />
+            <span>Try live Wikipedia lookup for unknown topics (requires internet)</span>
+          </label>
+          <label class="block space-y-1">
+            <span class="text-[var(--muted-foreground)]">Optional Gemini API Key (for BrightMath Live AI mode)</span>
+            <input id="settingApiKey" type="password" autocomplete="off" placeholder="AIza..." class="tiger-input font-mono py-1.5" />
+          </label>
+          <p class="text-[var(--muted-foreground)]">Note: Inside sandboxed previews, outbound requests to external APIs may be blocked by browser policy; when blocked, BrightMath falls back smoothly to its local engines.</p>
+        </div>
+      </div>
+
+      <form method="dialog" class="flex justify-end gap-2 pt-2 border-t border-[var(--border)]">
+        <button type="submit" value="cancel" class="pill-btn text-xs">Cancel</button>
+        <button type="submit" value="save" id="saveSettingsBtn" class="px-4 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer" style="background:#ea580c">Save Settings</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ============================================================
+      // 1. STATE & SETTINGS
+      // ============================================================
+      const state = {
+        angleMode: 'deg', // 'deg' | 'rad'
+        precision: 10,
+        enableWiki: false,
+        apiKey: '',
+        lastAns: '0',
+        calcExpr: '',
+        calcHistory: [],
+        askHistory: [],
+        matSize: 2,
+        matA: [[2, 1, 0], [5, 3, 1], [1, 0, 2]],
+        matB: [[1, 4, 2], [2, 0, 1], [3, 1, 0]],
+        graphView: { cx: 0, cy: 0, scale: 42 }, // px per math unit
+      };
+
+      const STORAGE_KEY = 'brightmath_solver_v1';
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (saved.angleMode === 'rad' || saved.angleMode === 'deg') state.angleMode = saved.angleMode;
+          if ([6, 10, 14].includes(saved.precision)) state.precision = saved.precision;
+          if (typeof saved.enableWiki === 'boolean') state.enableWiki = saved.enableWiki;
+          if (typeof saved.apiKey === 'string') state.apiKey = saved.apiKey;
+          if (Array.isArray(saved.askHistory)) state.askHistory = saved.askHistory.slice(0, 25);
+          if (Array.isArray(saved.calcHistory)) state.calcHistory = saved.calcHistory.slice(0, 30);
+        } catch { /* ignore storage errors */ }
+      }
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            angleMode: state.angleMode,
+            precision: state.precision,
+            enableWiki: state.enableWiki,
+            apiKey: state.apiKey,
+            askHistory: state.askHistory.slice(0, 25),
+            calcHistory: state.calcHistory.slice(0, 30),
+          }));
+        } catch { /* ignore */ }
+      }
+      loadState();
+
+      // DOM helper for safe element creation (prevents XSS)
+      function el(tag, attrs = {}, children = []) {
+        const node = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          if (k === 'class') node.className = v;
+          else if (k === 'text') node.textContent = String(v);
+          else if (k === 'style' && typeof v === 'string') node.setAttribute('style', v);
+          else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2), v);
+          else if (v !== null && v !== undefined && v !== false) node.setAttribute(k, v === true ? '' : String(v));
+        }
+        for (const ch of (Array.isArray(children) ? children : [children])) {
+          if (ch === null || ch === undefined || ch === false) continue;
+          node.appendChild(typeof ch === 'string' || typeof ch === 'number' ? document.createTextNode(String(ch)) : ch);
+        }
+        return node;
+      }
+
+      function announce(msg) {
+        const lr = document.getElementById('liveStatus');
+        if (lr) { lr.textContent = ''; setTimeout(() => { lr.textContent = msg; }, 20); }
+      }
+
+      function pulseTiger() {
+        const m = document.getElementById('tigerMascot');
+        if (!m) return;
+        m.classList.remove('tiger-solving');
+        void m.offsetWidth;
+        m.classList.add('tiger-solving');
+      }
+
+      // ============================================================
+      // 2. FORMATTING, FRACTIONS & BIGINT UTILITIES
+      // ============================================================
+      function fmtNum(n, prec = state.precision) {
+        if (typeof n === 'bigint') return n.toString();
+        if (typeof n !== 'number' || Number.isNaN(n)) return 'Undefined';
+        if (!Number.isFinite(n)) return n > 0 ? '∞' : '−∞';
+        if (Math.abs(n) < 1e-12) return '0';
+        const abs = Math.abs(n);
+        if (abs >= 1e14 || (abs > 0 && abs < 1e-7)) {
+          return n.toExponential(Math.min(prec, 8)).replace(/\.?0+e/, 'e');
+        }
+        const cleaned = Number(n.toPrecision(prec));
+        return cleaned.toString();
+      }
+
+      function toFraction(x, maxDen = 10000) {
+        if (!Number.isFinite(x) || Math.abs(x) > 1e8 || Math.abs(x - Math.round(x)) < 1e-11) return null;
+        const sign = x < 0 ? -1 : 1;
+        x = Math.abs(x);
+        let h1 = 1, h2 = 0, k1 = 0, k2 = 1, b = x;
+        for (let i = 0; i < 30; i++) {
+          const a = Math.floor(b);
+          const h = a * h1 + h2;
+          const k = a * k1 + k2;
+          if (k > maxDen) break;
+          h2 = h1; h1 = h; k2 = k1; k1 = k;
+          if (Math.abs(x - h1 / k1) < 1e-10) break;
+          const rem = b - a;
+          if (Math.abs(rem) < 1e-12) break;
+          b = 1 / rem;
+        }
+        if (k1 > 1 && Math.abs(x - h1 / k1) < 1e-9) {
+          return `${sign < 0 ? '-' : ''}${h1}/${k1}`;
+        }
+        return null;
+      }
+
+      function gcdBig(a, b) {
+        a = a < 0n ? -a : a; b = b < 0n ? -b : b;
+        while (b !== 0n) { const t = a % b; a = b; b = t; }
+        return a;
+      }
+      function gcd(a, b) {
+        a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b));
+        while (b) { [a, b] = [b, a % b]; }
+        return a;
+      }
+      function lcm(a, b) {
+        a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b));
+        if (!a || !b) return 0;
+        return (a / gcd(a, b)) * b;
+      }
+      function factBig(n) {
+        if (n < 0 || !Number.isInteger(n)) throw new Error('Factorial requires a non-negative integer.');
+        if (n > 500) throw new Error('Factorial capped at 500! for speed.');
+        let r = 1n;
+        for (let i = 2n; i <= BigInt(n); i++) r *= i;
+        return r;
+      }
+      function isPrime(n) {
+        if (!Number.isInteger(n) || n < 2) return false;
+        if (n < 4) return true;
+        if (n % 2 === 0 || n % 3 === 0) return false;
+        for (let i = 5; i * i <= n; i += 6) {
+          if (n % i === 0 || n % (i + 2) === 0) return false;
+        }
+        return true;
+      }
+      function primeFactors(n) {
+        n = Math.floor(Math.abs(n));
+        if (n < 2) return [];
+        const f = [];
+        let d = 2;
+        while (d * d <= n) {
+          while (n % d === 0) { f.push(d); n /= d; }
+          d = d === 2 ? 3 : d + 2;
+        }
+        if (n > 1) f.push(n);
+        return f;
+      }
+
+      // ============================================================
+      // 3. SAFE RECURSIVE-DESCENT MATH PARSER, AST, EVALUATOR & CAS
+      //    (Zero eval() / new Function() — 100% immune to injection)
+      // ============================================================
+      const MATH_FUNCS = new Set([
+        'sin', 'cos', 'tan', 'asin', 'acos', 'atan',
+        'sinh', 'cosh', 'tanh',
+        'sqrt', 'cbrt', 'abs', 'ln', 'log', 'log2', 'exp',
+        'floor', 'ceil', 'round', 'sign',
+      ]);
+      const CONST_MAP = { pi: Math.PI, e: Math.E, tau: Math.PI * 2, phi: (1 + Math.sqrt(5)) / 2 };
+
+      function normalizeExprStr(s) {
+        return s
+          .replace(/×/g, '*')
+          .replace(/÷/g, '/')
+          .replace(/[−–—]/g, '-')
+          .replace(/π/g, 'pi')
+          .replace(/√\s*\(/g, 'sqrt(')
+          .replace(/√\s*(\d+(?:\.\d+)?)/g, 'sqrt($1)')
+          .replace(/²/g, '^2')
+          .replace(/³/g, '^3')
+          .replace(/\^/g, '^')
+          .replace(/\bANS\b/gi, `(${state.lastAns})`)
+          .trim();
+      }
+
+      function tokenize(raw) {
+        const s = normalizeExprStr(raw);
+        const tokens = [];
+        let i = 0;
+        while (i < s.length) {
+          const ch = s[i];
+          if (/\s/.test(ch)) { i++; continue; }
+          if (/[0-9.]/.test(ch)) {
+            let num = '';
+            while (i < s.length && /[0-9.]/.test(s[i])) num += s[i++];
+            if (i < s.length && (s[i] === 'e' || s[i] === 'E') && /[0-9+-]/.test(s[i + 1] || '')) {
+              num += s[i++];
+              if (s[i] === '+' || s[i] === '-') num += s[i++];
+              while (i < s.length && /[0-9]/.test(s[i])) num += s[i++];
+            }
+            if ((num.match(/\./g) || []).length > 1) throw new Error(`Invalid number "${num}"`);
+            tokens.push({ type: 'num', value: num });
+            continue;
+          }
+          if (/[a-zA-Z]/.test(ch)) {
+            let id = '';
+            while (i < s.length && /[a-zA-Z0-9_]/.test(s[i])) id += s[i++];
+            const lower = id.toLowerCase();
+            if (MATH_FUNCS.has(lower)) tokens.push({ type: 'fn', value: lower });
+            else if (lower in CONST_MAP) tokens.push({ type: 'const', value: lower });
+            else tokens.push({ type: 'var', value: lower });
+            continue;
+          }
+          if ('+-*/^()!%,'.includes(ch)) {
+            tokens.push({ type: 'op', value: ch });
+            i++;
+            continue;
+          }
+          throw new Error(`Unexpected character "${ch}"`);
+        }
+        // Insert implicit multiplication tokens (e.g., 2x, 3(x+1), (a)(b), 2sin(x), x(x+1))
+        const out = [];
+        for (let j = 0; j < tokens.length; j++) {
+          const cur = tokens[j];
+          if (out.length > 0) {
+            const prev = out[out.length - 1];
+            const prevVal = prev.type === 'num' || prev.type === 'const' || prev.type === 'var' || (prev.type === 'op' && (prev.value === ')' || prev.value === '!' || prev.value === '%'));
+            const curStart = cur.type === 'num' || cur.type === 'const' || cur.type === 'var' || cur.type === 'fn' || (cur.type === 'op' && cur.value === '(');
+            if (prevVal && curStart) {
+              // Avoid turning var followed by ( into mul if it wasn't recognized? Fine, in math x(y) means x*(y).
+              out.push({ type: 'op', value: '*' });
+            }
+          }
+          out.push(cur);
+        }
+        return out;
+      }
+
+      function parseAST(raw) {
+        const tokens = tokenize(raw);
+        if (!tokens.length) throw new Error('Empty expression');
+        let pos = 0;
+        const peek = () => tokens[pos];
+        const next = () => tokens[pos++];
+
+        function parseExpr() {
+          let node = parseTerm();
+          while (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
+            const op = next().value;
+            const right = parseTerm();
+            node = { t: 'bin', op, l: node, r: right };
+          }
+          return node;
+        }
+        function parseTerm() {
+          let node = parseUnary();
+          while (peek() && peek().type === 'op' && (peek().value === '*' || peek().value === '/')) {
+            const op = next().value;
+            const right = parseUnary();
+            node = { t: 'bin', op, l: node, r: right };
+          }
+          return node;
+        }
+        function parseUnary() {
+          if (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
+            const op = next().value;
+            const arg = parseUnary();
+            return op === '-' ? { t: 'neg', a: arg } : arg;
+          }
+          return parsePow();
+        }
+        function parsePow() {
+          let base = parsePostfix();
+          if (peek() && peek().type === 'op' && peek().value === '^') {
+            next();
+            const exp = parseUnary(); // right-associative, allows -x^2 = -(x^2) and 2^-3
+            return { t: 'bin', op: '^', l: base, r: exp };
+          }
+          return base;
+        }
+        function parsePostfix() {
+          let node = parsePrimary();
+          while (peek() && peek().type === 'op' && (peek().value === '!' || peek().value === '%')) {
+            const op = next().value;
+            node = { t: op === '!' ? 'fact' : 'pct', a: node };
+          }
+          return node;
+        }
+        function parsePrimary() {
+          const tk = next();
+          if (!tk) throw new Error('Unexpected end of expression');
+          if (tk.type === 'num') return { t: 'num', v: parseFloat(tk.value), raw: tk.value };
+          if (tk.type === 'const') return { t: 'const', name: tk.value };
+          if (tk.type === 'var') return { t: 'var', name: tk.value };
+          if (tk.type === 'fn') {
+            if (peek() && peek().type === 'op' && peek().value === '(') {
+              next();
+              const arg = parseExpr();
+              if (!peek() || peek().value !== ')') throw new Error(`Missing closing ")" after ${tk.value}(`);
+              next();
+              return { t: 'fn', name: tk.value, a: arg };
+            }
+            const arg = parseUnary();
+            return { t: 'fn', name: tk.value, a: arg };
+          }
+          if (tk.type === 'op' && tk.value === '(') {
+            const node = parseExpr();
+            if (!peek() || peek().value !== ')') throw new Error('Missing closing ")"');
+            next();
+            return node;
+          }
+          throw new Error(`Unexpected token "${tk.value}"`);
+        }
+
+        const ast = parseExpr();
+        if (pos < tokens.length) throw new Error(`Unexpected "${tokens[pos].value}"`);
+        return ast;
+      }
+
+      // Check if an AST is purely exact integers suitable for BigInt
+      function tryEvalBigInt(node) {
+        if (node.t === 'num') {
+          if (!/^\d+$/.test(node.raw)) return null;
+          return BigInt(node.raw);
+        }
+        if (node.t === 'neg') {
+          const v = tryEvalBigInt(node.a);
+          return v === null ? null : -v;
+        }
+        if (node.t === 'fact') {
+          const v = tryEvalBigInt(node.a);
+          if (v === null || v < 0n || v > 500n) return null;
+          return factBig(Number(v));
+        }
+        if (node.t === 'bin') {
+          const l = tryEvalBigInt(node.l);
+          const r = tryEvalBigInt(node.r);
+          if (l === null || r === null) return null;
+          if (node.op === '+') return l + r;
+          if (node.op === '-') return l - r;
+          if (node.op === '*') {
+            if (l.toString().length + r.toString().length > 2000) return null;
+            return l * r;
+          }
+          if (node.op === '/') {
+            if (r === 0n) return null;
+            return l % r === 0n ? l / r : null;
+          }
+          if (node.op === '^') {
+            if (r < 0n || r > 500n) return null;
+            const est = l === 0n ? 1 : Number(r) * Math.max(1, l.toString().length);
+            if (est > 1500) return null;
+            return l ** r;
+          }
+        }
+        return null;
+      }
+
+      function hasLargeInt(node) {
+        if (node.t === 'num' && /^\d{16,}$/.test(node.raw)) return true;
+        if (node.t === 'fact') {
+          const v = node.a.t === 'num' ? parseInt(node.a.raw, 10) : 0;
+          if (v >= 21) return true;
+        }
+        if (node.l && hasLargeInt(node.l)) return true;
+        if (node.r && hasLargeInt(node.r)) return true;
+        if (node.a && hasLargeInt(node.a)) return true;
+        return false;
+      }
+
+      function evalAST(node, vars = {}, angleMode = state.angleMode) {
+        switch (node.t) {
+          case 'num': return node.v;
+          case 'const': return CONST_MAP[node.name];
+          case 'var':
+            if (node.name in vars) return vars[node.name];
+            throw new Error(`Unknown variable "${node.name}"`);
+          case 'neg': return -evalAST(node.a, vars, angleMode);
+          case 'pct': return evalAST(node.a, vars, angleMode) / 100;
+          case 'fact': {
+            const v = evalAST(node.a, vars, angleMode);
+            if (v < 0 || !Number.isInteger(v)) return gamma(v + 1);
+            if (v > 170) return Infinity;
+            let r = 1;
+            for (let i = 2; i <= v; i++) r *= i;
+            return r;
+          }
+          case 'bin': {
+            const l = evalAST(node.l, vars, angleMode);
+            const r = evalAST(node.r, vars, angleMode);
+            if (node.op === '+') return l + r;
+            if (node.op === '-') return l - r;
+            if (node.op === '*') return l * r;
+            if (node.op === '/') return r === 0 ? NaN : l / r;
+            if (node.op === '^') return Math.pow(l, r);
+          }
+          case 'fn': {
+            const a = evalAST(node.a, vars, angleMode);
+            const toRad = angleMode === 'deg' ? Math.PI / 180 : 1;
+            const fromRad = angleMode === 'deg' ? 180 / Math.PI : 1;
+            switch (node.name) {
+              case 'sin': return Math.sin(a * toRad);
+              case 'cos': return Math.cos(a * toRad);
+              case 'tan': {
+                const rad = a * toRad;
+                if (Math.abs(Math.cos(rad)) < 1e-12) return NaN;
+                return Math.tan(rad);
+              }
+              case 'asin': return Math.asin(a) * fromRad;
+              case 'acos': return Math.acos(a) * fromRad;
+              case 'atan': return Math.atan(a) * fromRad;
+              case 'sinh': return Math.sinh(a);
+              case 'cosh': return Math.cosh(a);
+              case 'tanh': return Math.tanh(a);
+              case 'sqrt': return Math.sqrt(a);
+              case 'cbrt': return Math.cbrt(a);
+              case 'abs': return Math.abs(a);
+              case 'ln': return Math.log(a);
+              case 'log': return Math.log10(a);
+              case 'log2': return Math.log2(a);
+              case 'exp': return Math.exp(a);
+              case 'floor': return Math.floor(a);
+              case 'ceil': return Math.ceil(a);
+              case 'round': return Math.round(a);
+              case 'sign': return Math.sign(a);
+            }
+          }
+        }
+        return NaN;
+      }
+
+      // Lanczos approximation for Gamma function (supports non-integer factorials like 0.5!)
+      function gamma(z) {
+        const p = [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+        if (z < 0.5) return Math.PI / (Math.sin(Math.PI * z) * gamma(1 - z));
+        z -= 1;
+        let x = 0.99999999999980993;
+        for (let i = 0; i < p.length; i++) x += p[i] / (z + i + 1);
+        const t = z + p.length - 0.5;
+        return Math.sqrt(2 * Math.PI) * Math.pow(t, z + 0.5) * Math.exp(-t) * x;
+      }
+
+      // Symbolic Differentiation (in radians convention for calculus)
+      function isConstNode(n, v) {
+        if (n.t === 'num' || n.t === 'const') return true;
+        if (n.t === 'var') return n.name !== v;
+        if (n.a) return isConstNode(n.a, v);
+        return isConstNode(n.l, v) && isConstNode(n.r, v);
+      }
+
+      function numN(v) { return { t: 'num', v, raw: String(v) }; }
+      function binN(op, l, r) { return { t: 'bin', op, l, r }; }
+
+      function diffAST(n, v = 'x') {
+        if (n.t === 'num' || n.t === 'const') return numN(0);
+        if (n.t === 'var') return n.name === v ? numN(1) : numN(0);
+        if (n.t === 'neg') return { t: 'neg', a: diffAST(n.a, v) };
+        if (n.t === 'bin') {
+          const dl = diffAST(n.l, v), dr = diffAST(n.r, v);
+          if (n.op === '+' || n.op === '-') return binN(n.op, dl, dr);
+          if (n.op === '*') {
+            if (isConstNode(n.l, v)) return binN('*', n.l, dr);
+            if (isConstNode(n.r, v)) return binN('*', dl, n.r);
+            return binN('+', binN('*', dl, n.r), binN('*', n.l, dr));
+          }
+          if (n.op === '/') {
+            if (isConstNode(n.r, v)) return binN('/', dl, n.r);
+            return binN('/', binN('-', binN('*', dl, n.r), binN('*', n.l, dr)), binN('^', n.r, numN(2)));
+          }
+          if (n.op === '^') {
+            if (isConstNode(n.r, v)) {
+              return binN('*', binN('*', n.r, binN('^', n.l, binN('-', n.r, numN(1)))), dl);
+            }
+            if (isConstNode(n.l, v)) {
+              return binN('*', binN('*', n, { t: 'fn', name: 'ln', a: n.l }), dr);
+            }
+            // generalized u^v = u^v * (v' ln(u) + v u'/u)
+            return binN('*', n, binN('+', binN('*', dr, { t: 'fn', name: 'ln', a: n.l }), binN('*', n.r, binN('/', dl, n.l))));
+          }
+        }
+        if (n.t === 'fn') {
+          const u = n.a, du = diffAST(u, v);
+          let outer;
+          switch (n.name) {
+            case 'sin': outer = { t: 'fn', name: 'cos', a: u }; break;
+            case 'cos': outer = { t: 'neg', a: { t: 'fn', name: 'sin', a: u } }; break;
+            case 'tan': outer = binN('/', numN(1), binN('^', { t: 'fn', name: 'cos', a: u }, numN(2))); break;
+            case 'exp': outer = { t: 'fn', name: 'exp', a: u }; break;
+            case 'ln': outer = binN('/', numN(1), u); break;
+            case 'log': outer = binN('/', numN(1), binN('*', u, { t: 'fn', name: 'ln', a: numN(10) })); break;
+            case 'sqrt': outer = binN('/', numN(1), binN('*', numN(2), { t: 'fn', name: 'sqrt', a: u })); break;
+            case 'asin': outer = binN('/', numN(1), { t: 'fn', name: 'sqrt', a: binN('-', numN(1), binN('^', u, numN(2))) }); break;
+            case 'acos': outer = { t: 'neg', a: binN('/', numN(1), { t: 'fn', name: 'sqrt', a: binN('-', numN(1), binN('^', u, numN(2))) }) }; break;
+            case 'atan': outer = binN('/', numN(1), binN('+', numN(1), binN('^', u, numN(2)))); break;
+            case 'sinh': outer = { t: 'fn', name: 'cosh', a: u }; break;
+            case 'cosh': outer = { t: 'fn', name: 'sinh', a: u }; break;
+            case 'abs': outer = binN('/', u, { t: 'fn', name: 'abs', a: u }); break;
+            default: throw new Error(`Symbolic derivative not available for ${n.name}()`);
+          }
+          return binN('*', outer, du);
+        }
+        throw new Error('Cannot symbolically differentiate this expression.');
+      }
+
+      function simplifyAST(n) {
+        if (!n) return n;
+        if (n.t === 'neg') {
+          const a = simplifyAST(n.a);
+          if (a.t === 'num') return numN(a.v === 0 ? 0 : -a.v);
+          if (a.t === 'neg') return a.a;
+          return { t: 'neg', a };
+        }
+        if (n.t === 'fn') return { t: 'fn', name: n.name, a: simplifyAST(n.a) };
+        if (n.t === 'bin') {
+          const l = simplifyAST(n.l), r = simplifyAST(n.r);
+          const ln = l.t === 'num', rn = r.t === 'num';
+          if (ln && rn) {
+            const res = evalAST(binN(n.op, l, r), {}, 'rad');
+            if (Number.isFinite(res) && Math.abs(res - Math.round(res)) < 1e-12) return numN(Math.round(res));
+          }
+          if (n.op === '+') {
+            if (ln && l.v === 0) return r;
+            if (rn && r.v === 0) return l;
+            if (r.t === 'neg') return simplifyAST(binN('-', l, r.a));
+          }
+          if (n.op === '-') {
+            if (rn && r.v === 0) return l;
+            if (ln && l.v === 0) return simplifyAST({ t: 'neg', a: r });
+          }
+          if (n.op === '*') {
+            if ((ln && l.v === 0) || (rn && r.v === 0)) return numN(0);
+            if (ln && l.v === 1) return r;
+            if (rn && r.v === 1) return l;
+            if (ln && l.v === -1) return simplifyAST({ t: 'neg', a: r });
+            if (rn && r.v === -1) return simplifyAST({ t: 'neg', a: l });
+            if (r.t === 'neg') return simplifyAST({ t: 'neg', a: binN('*', l, r.a) });
+            if (l.t === 'neg') return simplifyAST({ t: 'neg', a: binN('*', l.a, r) });
+            // Flatten constant * (constant * expr)
+            if (ln && r.t === 'bin' && r.op === '*' && r.l.t === 'num') {
+              return simplifyAST(binN('*', numN(l.v * r.l.v), r.r));
+            }
+            if (rn && l.t === 'bin' && l.op === '*' && l.l.t === 'num') {
+              return simplifyAST(binN('*', numN(l.l.v * r.v), l.r));
+            }
+            if (rn && !ln) return binN('*', r, l); // put constant first
+          }
+          if (n.op === '/') {
+            if (ln && l.v === 0) return numN(0);
+            if (rn && r.v === 1) return l;
+          }
+          if (n.op === '^') {
+            if (rn && r.v === 0) return numN(1);
+            if (rn && r.v === 1) return l;
+            if (ln && l.v === 1) return numN(1);
+            if (ln && l.v === 0) return numN(0);
+          }
+          return binN(n.op, l, r);
+        }
+        return n;
+      }
+
+      function astToStr(n, parentPrec = 0) {
+        if (!n) return '';
+        if (n.t === 'num') return fmtNum(n.v, 8);
+        if (n.t === 'const') return n.name === 'pi' ? 'π' : n.name;
+        if (n.t === 'var') return n.name;
+        if (n.t === 'fn') return `${n.name}(${astToStr(n.a, 0)})`;
+        if (n.t === 'neg') {
+          const s = '-' + astToStr(n.a, 3);
+          return parentPrec > 3 ? `(${s})` : s;
+        }
+        if (n.t === 'bin') {
+          const prec = n.op === '+' || n.op === '-' ? 1 : (n.op === '*' || n.op === '/' ? 2 : 4);
+          let ls = astToStr(n.l, prec);
+          let rs = astToStr(n.r, n.op === '-' || n.op === '/' || n.op === '^' ? prec + 1 : prec);
+          let out;
+          if (n.op === '*' && (n.r.t === 'var' || n.r.t === 'fn' || n.r.t === 'const' || (n.r.t === 'bin' && n.r.op === '^'))) {
+            out = `${ls}·${rs}`;
+          } else if (n.op === '^') {
+            out = `${ls}^${rs}`;
+          } else {
+            out = `${ls} ${n.op} ${rs}`;
+          }
+          return prec < parentPrec ? `(${out})` : out;
+        }
+        return '';
+      }
+
+      // Simpson's composite numerical integration
+      function simpsonIntegrate(fn, a, b, steps = 400) {
+        if (steps % 2 === 1) steps++;
+        const h = (b - a) / steps;
+        let sum = fn(a) + fn(b);
+        for (let i = 1; i < steps; i++) {
+          const y = fn(a + i * h);
+          if (!Number.isFinite(y)) continue;
+          sum += (i % 2 === 0 ? 2 : 4) * y;
+        }
+        return (h / 3) * sum;
+      }
+
+      // ============================================================
+      // 4. ALGEBRA, POLYNOMIAL, MATRIX & STATS SOLVERS
+      // ============================================================
+      function solvePolynomialCoeffs(a, b, c, d) {
+        const steps = [];
+        const eps = 1e-11;
+        // Linear: cx + d = 0
+        if (Math.abs(a) < eps && Math.abs(b) < eps) {
+          if (Math.abs(c) < eps) {
+            return {
+              title: Math.abs(d) < eps ? 'Infinite solutions (0 = 0)' : 'No solution',
+              answer: Math.abs(d) < eps ? 'All real numbers' : 'No solution',
+              steps: [`Equation simplifies to ${fmtNum(d)} = 0.`],
+              roots: [],
+            };
+          }
+          const x = -d / c;
+          const frac = toFraction(x);
+          steps.push(`Linear equation: ${fmtNum(c)}x + (${fmtNum(d)}) = 0`);
+          steps.push(`Isolate x: ${fmtNum(c)}x = ${fmtNum(-d)}`);
+          steps.push(`Divide by ${fmtNum(c)}: x = ${fmtNum(x)}${frac ? ` (= ${frac})` : ''}`);
+          return { title: 'Linear Equation', answer: `x = ${fmtNum(x)}${frac ? ` (${frac})` : ''}`, steps, roots: [x] };
+        }
+        // Quadratic: bx^2 + cx + d = 0
+        if (Math.abs(a) < eps) {
+          const A = b, B = c, C = d;
+          const disc = B * B - 4 * A * C;
+          steps.push(`Quadratic equation: ${fmtNum(A)}x² + (${fmtNum(B)})x + (${fmtNum(C)}) = 0`);
+          steps.push(`Discriminant Δ = b² − 4ac = (${fmtNum(B)})² − 4(${fmtNum(A)})(${fmtNum(C)}) = ${fmtNum(disc)}`);
+          if (disc > eps) {
+            const sd = Math.sqrt(disc);
+            const x1 = (-B + sd) / (2 * A);
+            const x2 = (-B - sd) / (2 * A);
+            const f1 = toFraction(x1), f2 = toFraction(x2);
+            steps.push(`Δ > 0 → Two distinct real roots using x = (−b ± √Δ) / 2a`);
+            steps.push(`x₁ = (${fmtNum(-B)} + ${fmtNum(sd)}) / ${fmtNum(2 * A)} = ${fmtNum(x1)}${f1 ? ` (${f1})` : ''}`);
+            steps.push(`x₂ = (${fmtNum(-B)} − ${fmtNum(sd)}) / ${fmtNum(2 * A)} = ${fmtNum(x2)}${f2 ? ` (${f2})` : ''}`);
+            const vx = -B / (2 * A), vy = A * vx * vx + B * vx + C;
+            steps.push(`Vertex: (${fmtNum(vx)}, ${fmtNum(vy)})`);
+            return { title: 'Quadratic Equation', answer: `x₁ = ${fmtNum(x1)},  x₂ = ${fmtNum(x2)}`, steps, roots: [x1, x2] };
+          } else if (Math.abs(disc) <= eps) {
+            const x = -B / (2 * A);
+            steps.push(`Δ = 0 → One repeated real root: x = −b / 2a = ${fmtNum(x)}`);
+            return { title: 'Quadratic Equation', answer: `x = ${fmtNum(x)} (double root)`, steps, roots: [x] };
+          } else {
+            const real = -B / (2 * A);
+            const imag = Math.sqrt(-disc) / Math.abs(2 * A);
+            const imStr = Math.abs(imag - 1) < 1e-11 ? 'i' : `${fmtNum(imag)}i`;
+            const cStr = Math.abs(real) < 1e-11 ? `±${imStr}` : `${fmtNum(real)} ± ${imStr}`;
+            steps.push(`Δ < 0 → Two complex conjugate roots`);
+            steps.push(`x = ${cStr}`);
+            return { title: 'Quadratic Equation (Complex Roots)', answer: `x = ${cStr}`, steps, roots: [] };
+          }
+        }
+        // Cubic: ax^3 + bx^2 + cx + d = 0 (Cardano / trigonometric depressed cubic)
+        steps.push(`Cubic equation: ${fmtNum(a)}x³ + (${fmtNum(b)})x² + (${fmtNum(c)})x + (${fmtNum(d)}) = 0`);
+        const p = b / a, q = c / a, r = d / a;
+        const P = q - (p * p) / 3;
+        const Q = (2 * p * p * p) / 27 - (p * q) / 3 + r;
+        const disc = (Q * Q) / 4 + (P * P * P) / 27;
+        steps.push(`Normalize & depress (x = t − ${fmtNum(p / 3)}): t³ + (${fmtNum(P)})t + (${fmtNum(Q)}) = 0`);
+        steps.push(`Cubic discriminant Δ = (Q/2)² + (P/3)³ = ${fmtNum(disc)}`);
+        const shift = -p / 3;
+        if (disc > eps) {
+          const sd = Math.sqrt(disc);
+          const u = Math.cbrt(-Q / 2 + sd);
+          const v = Math.cbrt(-Q / 2 - sd);
+          const x1 = u + v + shift;
+          const re = -(u + v) / 2 + shift;
+          const im = (Math.sqrt(3) / 2) * Math.abs(u - v);
+          steps.push(`Δ > 0 → One real root and two complex conjugate roots.`);
+          steps.push(`x₁ = ${fmtNum(x1)},  x₂,₃ = ${fmtNum(re)} ± ${fmtNum(im)}i`);
+          return { title: 'Cubic Equation', answer: `x₁ = ${fmtNum(x1)},  x₂,₃ = ${fmtNum(re)} ± ${fmtNum(im)}i`, steps, roots: [x1] };
+        } else {
+          const rho = Math.sqrt(-Math.pow(P / 3, 3));
+          const phi = rho < eps ? 0 : Math.acos(Math.max(-1, Math.min(1, -Q / (2 * rho))));
+          const m = 2 * Math.cbrt(rho);
+          const x1 = m * Math.cos(phi / 3) + shift;
+          const x2 = m * Math.cos((phi + 2 * Math.PI) / 3) + shift;
+          const x3 = m * Math.cos((phi + 4 * Math.PI) / 3) + shift;
+          const sorted = [x1, x2, x3].sort((u, v) => u - v);
+          steps.push(`Δ ≤ 0 → Three real roots via Viète's trigonometric solution.`);
+          steps.push(`x₁ = ${fmtNum(sorted[0])},  x₂ = ${fmtNum(sorted[1])},  x₃ = ${fmtNum(sorted[2])}`);
+          return { title: 'Cubic Equation', answer: `x₁ = ${fmtNum(sorted[0])},  x₂ = ${fmtNum(sorted[1])},  x₃ = ${fmtNum(sorted[2])}`, steps, roots: sorted };
+        }
+      }
+
+      // Extract polynomial coefficients up to degree 3 for an equation in x
+      function extractPolyCoeffs(lhsStr, rhsStr) {
+        const lAst = parseAST(lhsStr);
+        const rAst = parseAST(rhsStr);
+        const f = (x) => evalAST(lAst, { x }, 'rad') - evalAST(rAst, { x }, 'rad');
+        const y0 = f(0), y1 = f(1), ym1 = f(-1), y2 = f(2), ym2 = f(-2);
+        if (![y0, y1, ym1, y2, ym2].every(Number.isFinite)) return null;
+        const d = y0;
+        const b = (y1 + ym1 - 2 * d) / 2;
+        const a = (y2 - ym2 - 2 * (y1 - ym1)) / 12;
+        const c = (y1 - ym1) / 2 - a;
+        // Verify polynomial fit at test points
+        for (const tx of [0.5, -0.5, 3, -1.7]) {
+          const pred = a * tx ** 3 + b * tx ** 2 + c * tx + d;
+          if (Math.abs(pred - f(tx)) > 1e-6 * (1 + Math.abs(pred))) return null;
+        }
+        return [a, b, c, d];
+      }
+
+      // Numerical root finder (secant + bisection grid fallback for non-polynomial equations!)
+      function findRootsNumeric(f, min = -50, max = 50) {
+        const roots = [];
+        const samples = 600;
+        const dx = (max - min) / samples;
+        let px = min, py = f(px);
+        for (let i = 1; i <= samples; i++) {
+          const cx = min + i * dx, cy = f(cx);
+          if (Number.isFinite(py) && Number.isFinite(cy)) {
+            if (Math.abs(cy) < 1e-9) {
+              if (!roots.some(r => Math.abs(r - cx) < 1e-3)) roots.push(cx);
+            } else if (py * cy < 0) {
+              let a = px, b = cx, fa = py;
+              for (let k = 0; k < 50; k++) {
+                const m = (a + b) / 2, fm = f(m);
+                if (!Number.isFinite(fm)) break;
+                if (Math.abs(fm) < 1e-11 || Math.abs(b - a) < 1e-11) { a = b = m; break; }
+                if (fa * fm <= 0) b = m; else { a = m; fa = fm; }
+              }
+              const r = (a + b) / 2;
+              if (!roots.some(prev => Math.abs(prev - r) < 1e-3)) roots.push(r);
+            }
+          }
+          px = cx; py = cy;
+        }
+        return roots;
+      }
+
+      function solve2x2System(a1, b1, c1, a2, b2, c2) {
+        const D = a1 * b2 - a2 * b1;
+        const Dx = c1 * b2 - c2 * b1;
+        const Dy = a1 * c2 - a2 * c1;
+        const steps = [
+          `System: ${fmtNum(a1)}x + (${fmtNum(b1)})y = ${fmtNum(c1)}  and  ${fmtNum(a2)}x + (${fmtNum(b2)})y = ${fmtNum(c2)}`,
+          `Determinant D = (${fmtNum(a1)})(${fmtNum(b2)}) − (${fmtNum(a2)})(${fmtNum(b1)}) = ${fmtNum(D)}`,
+        ];
+        if (Math.abs(D) < 1e-12) {
+          if (Math.abs(Dx) < 1e-12 && Math.abs(Dy) < 1e-12) {
+            steps.push('D = Dx = Dy = 0 → Equations are dependent (infinitely many solutions).');
+            return { answer: 'Infinitely many solutions', steps };
+          }
+          steps.push('D = 0 while Dx or Dy ≠ 0 → Parallel lines (no solution).');
+          return { answer: 'No solution', steps };
+        }
+        const x = Dx / D, y = Dy / D;
+        steps.push(`Dx = ${fmtNum(c1)}·${fmtNum(b2)} − ${fmtNum(c2)}·${fmtNum(b1)} = ${fmtNum(Dx)}`);
+        steps.push(`Dy = ${fmtNum(a1)}·${fmtNum(c2)} − ${fmtNum(a2)}·${fmtNum(c1)} = ${fmtNum(Dy)}`);
+        steps.push(`x = Dx / D = ${fmtNum(x)},   y = Dy / D = ${fmtNum(y)}`);
+        return { answer: `x = ${fmtNum(x)},  y = ${fmtNum(y)}`, steps, x, y };
+      }
+
+      // Matrix operations
+      function matDet(M) {
+        const n = M.length;
+        if (n === 2) return M[0][0] * M[1][1] - M[0][1] * M[1][0];
+        return (
+          M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) -
+          M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0]) +
+          M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0])
+        );
+      }
+      function matTrans(M) {
+        return M[0].map((_, c) => M.map(row => row[c]));
+      }
+      function matAdd(A, B, sign = 1) {
+        return A.map((r, i) => r.map((v, j) => v + sign * B[i][j]));
+      }
+      function matMul(A, B) {
+        const n = A.length;
+        const out = Array.from({ length: n }, () => Array(n).fill(0));
+        for (let i = 0; i < n; i++)
+          for (let j = 0; j < n; j++)
+            for (let k = 0; k < n; k++) out[i][j] += A[i][k] * B[k][j];
+        return out;
+      }
+      function matInv(M) {
+        const det = matDet(M);
+        if (Math.abs(det) < 1e-12) return null;
+        if (M.length === 2) {
+          return [[M[1][1] / det, -M[0][1] / det], [-M[1][0] / det, M[0][0] / det]];
+        }
+        const adj = Array.from({ length: 3 }, () => Array(3).fill(0));
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const sub = [];
+            for (let i = 0; i < 3; i++) {
+              if (i === r) continue;
+              const row = [];
+              for (let j = 0; j < 3; j++) if (j !== c) row.push(M[i][j]);
+              sub.push(row);
+            }
+            const sign = (r + c) % 2 === 0 ? 1 : -1;
+            adj[c][r] = (sign * (sub[0][0] * sub[1][1] - sub[0][1] * sub[1][0])) / det;
+          }
+        }
+        return adj;
+      }
+      function formatMatNode(M) {
+        const wrap = el('div', { class: 'inline-grid gap-1 px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono tabular-nums', style: `grid-template-columns: repeat(${M[0].length}, minmax(44px, auto))` });
+        for (const row of M) for (const v of row) wrap.appendChild(el('span', { class: 'text-center px-1', text: fmtNum(v, 6) }));
+        return wrap;
+      }
+
+      // Statistics analyzer
+      function analyzeStats(nums) {
+        const n = nums.length;
+        const sorted = [...nums].sort((a, b) => a - b);
+        const sum = nums.reduce((s, x) => s + x, 0);
+        const mean = sum / n;
+        const median = n % 2 === 1 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+        const freq = new Map();
+        let maxF = 0;
+        for (const x of nums) { const c = (freq.get(x) || 0) + 1; freq.set(x, c); if (c > maxF) maxF = c; }
+        const modes = maxF > 1 ? [...freq.entries()].filter(([, c]) => c === maxF).map(([v]) => v) : [];
+        const popVar = nums.reduce((s, x) => s + (x - mean) ** 2, 0) / n;
+        const sampVar = n > 1 ? nums.reduce((s, x) => s + (x - mean) ** 2, 0) / (n - 1) : 0;
+        return { n, sum, mean, median, modes, min: sorted[0], max: sorted[n - 1], range: sorted[n - 1] - sorted[0], popVar, popStd: Math.sqrt(popVar), sampVar, sampStd: Math.sqrt(sampVar), sorted };
+      }
+
+      // ============================================================
+      // 5. UNIT CONVERSION & WORLD FORMULA LIBRARY
+      // ============================================================
+      const UNIT_DATA = {
+        length: { m: 1, km: 1000, cm: 0.01, mm: 0.001, mi: 1609.344, yd: 0.9144, ft: 0.3048, in: 0.0254 },
+        mass: { kg: 1, g: 0.001, mg: 1e-6, t: 1000, lb: 0.45359237, oz: 0.028349523125 },
+        time: { s: 1, ms: 0.001, min: 60, h: 3600, day: 86400, week: 604800, yr: 31557600 },
+        speed: { 'm/s': 1, 'km/h': 1 / 3.6, mph: 0.44704, knot: 0.514444 },
+        area: { 'm²': 1, 'km²': 1e6, ha: 10000, acre: 4046.8564, 'ft²': 0.09290304 },
+        volume: { L: 1, mL: 0.001, 'm³': 1000, gal: 3.785411784, qt: 0.9463529, cup: 0.236588 },
+        data: { B: 1, KB: 1024, MB: 1024 ** 2, GB: 1024 ** 3, TB: 1024 ** 4 },
+        energy: { J: 1, kJ: 1000, cal: 4.184, kcal: 4184, kWh: 3.6e6, eV: 1.602176634e-19 },
+        angle: { deg: 1, rad: 180 / Math.PI, grad: 0.9 },
+        temp: { C: 'temp', F: 'temp', K: 'temp' },
+      };
+
+      function convertUnit(cat, val, from, to) {
+        if (cat === 'temp') {
+          let c = val;
+          if (from === 'F') c = (val - 32) * 5 / 9;
+          else if (from === 'K') c = val - 273.15;
+          if (to === 'C') return c;
+          if (to === 'F') return c * 9 / 5 + 32;
+          return c + 273.15;
+        }
+        const table = UNIT_DATA[cat];
+        return (val * table[from]) / table[to];
+      }
+
+      const UNIT_ALIASES = {
+        m: ['length', 'm'], meter: ['length', 'm'], meters: ['length', 'm'],
+        km: ['length', 'km'], kilometer: ['length', 'km'], kilometers: ['length', 'km'],
+        cm: ['length', 'cm'], mm: ['length', 'mm'],
+        mi: ['length', 'mi'], mile: ['length', 'mi'], miles: ['length', 'mi'],
+        ft: ['length', 'ft'], foot: ['length', 'ft'], feet: ['length', 'ft'],
+        in: ['length', 'in'], inch: ['length', 'in'], inches: ['length', 'in'], yd: ['length', 'yd'],
+        kg: ['mass', 'kg'], g: ['mass', 'g'], mg: ['mass', 'mg'], lb: ['mass', 'lb'], lbs: ['mass', 'lb'],
+        pound: ['mass', 'lb'], pounds: ['mass', 'lb'], oz: ['mass', 'oz'], t: ['mass', 't'],
+        c: ['temp', 'C'], celsius: ['temp', 'C'], f: ['temp', 'F'], fahrenheit: ['temp', 'F'], k: ['temp', 'K'], kelvin: ['temp', 'K'],
+        s: ['time', 's'], sec: ['time', 's'], min: ['time', 'min'], h: ['time', 'h'], hr: ['time', 'h'], hour: ['time', 'h'], hours: ['time', 'h'], day: ['time', 'day'], days: ['time', 'day'], yr: ['time', 'yr'], year: ['time', 'yr'], years: ['time', 'yr'],
+        'm/s': ['speed', 'm/s'], 'km/h': ['speed', 'km/h'], kph: ['speed', 'km/h'], mph: ['speed', 'mph'], knot: ['speed', 'knot'],
+        l: ['volume', 'L'], liter: ['volume', 'L'], liters: ['volume', 'L'], ml: ['volume', 'mL'], gal: ['volume', 'gal'], gallon: ['volume', 'gal'],
+        kb: ['data', 'KB'], mb: ['data', 'MB'], gb: ['data', 'GB'], tb: ['data', 'TB'], b: ['data', 'B'],
+        j: ['energy', 'J'], kj: ['energy', 'kJ'], cal: ['energy', 'cal'], kcal: ['energy', 'kcal'], kwh: ['energy', 'kWh'],
+        deg: ['angle', 'deg'], degree: ['angle', 'deg'], degrees: ['angle', 'deg'], rad: ['angle', 'rad'], radian: ['angle', 'rad'], radians: ['angle', 'rad'],
+      };
+
+      const FORMULAS = [
+        { cat: 'Algebra', name: 'Quadratic Formula', eq: 'x = (−b ± √(b² − 4ac)) / 2a', ex: 'solve 2x^2 - 5x - 3 = 0' },
+        { cat: 'Algebra', name: 'Difference of Squares', eq: 'a² − b² = (a − b)(a + b)', ex: '15^2 - 9^2' },
+        { cat: 'Calculus', name: 'Power Rule', eq: 'd/dx (xⁿ) = n·xⁿ⁻¹', ex: 'derivative of x^5 + 3*x^2' },
+        { cat: 'Calculus', name: 'Product Rule', eq: '(u·v)′ = u′v + uv′', ex: 'derivative of x^2 * sin(x)' },
+        { cat: 'Calculus', name: 'Fundamental Theorem', eq: '∫ₐᵇ f(x)dx = F(b) − F(a)', ex: 'integrate x^2 from 0 to 3' },
+        { cat: 'Geometry', name: 'Circle Area & Circumference', eq: 'A = πr²,  C = 2πr', ex: 'area of circle with radius 7' },
+        { cat: 'Geometry', name: 'Pythagorean Theorem', eq: 'a² + b² = c²', ex: 'hypotenuse of 3 and 4' },
+        { cat: 'Geometry', name: 'Sphere Volume', eq: 'V = (4/3)πr³', ex: 'volume of sphere with radius 5' },
+        { cat: 'Trigonometry', name: 'Pythagorean Identity', eq: 'sin²θ + cos²θ = 1', ex: 'sin(30)^2 + cos(30)^2' },
+        { cat: 'Physics', name: 'Newton’s Second Law', eq: 'F = m · a', ex: 'force with mass 12 acceleration 5' },
+        { cat: 'Physics', name: 'Kinetic Energy', eq: 'KE = ½mv²', ex: 'kinetic energy mass 10 velocity 6' },
+        { cat: 'Physics', name: 'Mass-Energy Equivalence', eq: 'E = mc² (c ≈ 299,792,458 m/s)', ex: 'what is the speed of light?' },
+        { cat: 'Physics', name: 'Ohm’s Law', eq: 'V = I · R', ex: 'voltage current 2 resistance 15' },
+        { cat: 'Finance', name: 'Compound Interest', eq: 'A = P(1 + r/n)ⁿᵗ', ex: 'compound interest on 1000 at 5% for 10 years' },
+        { cat: 'Stats', name: 'Normal Z-Score', eq: 'z = (x − μ) / σ', ex: 'mean, median, std of 10, 20, 30, 40, 50' },
+      ];
+
+      // ============================================================
+      // 6. BUILT-IN WORLD KNOWLEDGE ENCYCLOPEDIA (60+ core topics)
+      // ============================================================
+      const ENCYCLOPEDIA = [
+        { k: ['photosynthesis', 'plants make food', 'chlorophyll'], t: 'Photosynthesis', c: 'Biology', a: '6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂', s: ['Plants, algae, and cyanobacteria capture sunlight using chlorophyll in chloroplasts.', 'Light energy splits water molecules (releasing oxygen O₂) and powers ATP/NADPH creation.', 'The Calvin cycle fixes carbon dioxide (CO₂) into glucose sugar to store chemical energy.'] },
+        { k: ['black hole', 'event horizon', 'singularity'], t: 'Black Holes', c: 'Astrophysics', a: 'A region of spacetime where gravity prevents even light from escaping.', s: ['Formed when massive stars collapse at the end of their life cycle (or grow supermassive in galaxy centers).', 'The boundary is called the Event Horizon; its radius is the Schwarzschild radius Rs = 2GM/c².', 'Time runs slower near a black hole due to gravitational time dilation predicted by Einstein’s General Relativity.'] },
+        { k: ['sky blue', 'why is the sky blue', 'rayleigh'], t: 'Why the Sky Is Blue', c: 'Physics', a: 'Rayleigh scattering scatters shorter blue wavelengths far more than red.', s: ['Sunlight contains all visible colors of light.', 'Air molecules (mostly nitrogen and oxygen) scatter light inversely proportional to λ⁴.', 'Blue light (~450 nm) is scattered roughly 5× more strongly than red light (~650 nm), filling the sky with blue.'] },
+        { k: ['speed of light', 'how fast is light', 'c value'], t: 'Speed of Light (c)', c: 'Physics', a: '299,792,458 m/s (≈ 300,000 km/s)', s: ['In a vacuum, light travels exactly 299,792,458 meters per second — defining the meter itself.', 'Light from the Sun takes about 8 minutes 20 seconds to reach Earth.', 'In Einstein’s special relativity, c is the universal speed limit for information and massless particles.'] },
+        { k: ['dna', 'rna', 'difference between dna and rna'], t: 'DNA vs RNA', c: 'Biology', a: 'DNA stores permanent genetic instructions; RNA copies and builds proteins.', s: ['DNA is double-stranded with deoxyribose sugar and bases A, T, C, G.', 'RNA is usually single-stranded with ribose sugar and uses Uracil (U) instead of Thymine (T).', 'Main RNA types: mRNA (messenger), tRNA (transfer), and rRNA (ribosomal).'] },
+        { k: ['gravity', 'what is gravity', 'newton gravity'], t: 'Gravity', c: 'Physics', a: 'F = G·(m₁·m₂)/r²  (g ≈ 9.80665 m/s² on Earth)', s: ['Newton described gravity as an attractive force proportional to mass and inversely proportional to distance squared.', 'Einstein’s General Relativity explains gravity as the curvature of spacetime caused by mass and energy.', 'Universal gravitational constant G ≈ 6.674 × 10⁻¹¹ N·m²/kg².'] },
+        { k: ['pi', 'what is pi', 'value of pi'], t: 'Pi (π)', c: 'Mathematics', a: 'π ≈ 3.141592653589793...', s: ['Pi is the ratio of any circle’s circumference to its diameter (C / d).', 'It is irrational (never repeats or ends) and transcendental (not the root of any non-zero polynomial with integer coefficients).', 'Useful fraction approximations: 22/7 (≈ 3.1429) and 355/113 (≈ 3.1415929).'] },
+        { k: ['euler', 'e value', 'what is e', 'natural log'], t: 'Euler’s Number (e)', c: 'Mathematics', a: 'e ≈ 2.718281828459045...', s: ['Defined as lim (n→∞) (1 + 1/n)ⁿ and the sum Σ 1/k! from k = 0 to ∞.', 'The derivative of eˣ is itself (d/dx eˣ = eˣ), making it fundamental in calculus and continuous growth.', 'Euler’s identity links five key constants: e^(iπ) + 1 = 0.'] },
+        { k: ['pythagorean theorem', 'pythagoras'], t: 'Pythagorean Theorem', c: 'Geometry', a: 'a² + b² = c²', s: ['For any right-angled triangle, the square of the hypotenuse (c) equals the sum of the squares of the other two sides (a, b).', 'Classic integer triples: (3, 4, 5), (5, 12, 13), (8, 15, 17).', 'Used for distance formula in 2D: d = √((x₂−x₁)² + (y₂−y₁)²).'] },
+        { k: ['fermat', 'fermat last theorem'], t: 'Fermat’s Last Theorem', c: 'Mathematics', a: 'No positive integer solutions to aⁿ + bⁿ = cⁿ for n > 2.', s: ['Stated by Pierre de Fermat in 1637 in the margin of Diophantus’s Arithmetica.', 'Remained unsolved for 358 years until proved by Andrew Wiles in 1994 using modular forms and elliptic curves.'] },
+        { k: ['riemann', 'riemann hypothesis'], t: 'Riemann Hypothesis', c: 'Mathematics', a: 'Conjecture that all non-trivial zeros of ζ(s) have real part Re(s) = ½.', s: ['One of the most famous unsolved problems in mathematics (a Clay Millennium Prize Problem worth $1M).', 'Deeply connected to the exact distribution of prime numbers.'] },
+        { k: ['quantum', 'quantum mechanics', 'schrodinger'], t: 'Quantum Mechanics', c: 'Physics', a: 'Physics of atoms & subatomic particles with quantized energy and wave-particle duality.', s: ['Particles are described by a wavefunction ψ whose squared magnitude |ψ|² gives probability density.', 'Heisenberg’s uncertainty principle: Δx · Δp ≥ ħ / 2.', 'Core phenomena include superposition, entanglement, and quantum tunneling.'] },
+        { k: ['relativity', 'einstein', 'e=mc2'], t: 'Theory of Relativity', c: 'Physics', a: 'E = mc² (Special Relativity, 1905) & curved spacetime (General Relativity, 1915).', s: ['Special Relativity states the laws of physics and the speed of light c are identical for all inertial observers.', 'Consequences include time dilation, length contraction, and mass-energy equivalence.', 'General Relativity powers GPS satellite clock corrections and predicts black holes and gravitational waves.'] },
+        { k: ['earth', 'how old is earth', 'earth age', 'earth radius', 'planet earth'], t: 'Planet Earth', c: 'Astronomy', a: 'Age: ~4.54 billion years • Mean radius: 6,371 km', s: ['Orbits the Sun at ~1 AU (149.6 million km) every 365.256 days.', 'Atmosphere: ~78% nitrogen, ~21% oxygen, ~0.9% argon, ~0.04% CO₂.', 'About 71% of Earth’s surface is covered by liquid water.'] },
+        { k: ['sun', 'how big is the sun', 'sun distance'], t: 'The Sun', c: 'Astronomy', a: 'Distance: 149.6 million km • Surface temp: ~5,500 °C', s: ['A G-type main-sequence star containing 99.86% of the Solar System’s mass.', 'Powered by nuclear fusion converting ~600 million tons of hydrogen into helium every second.', 'Core temperature reaches ~15 million °C.'] },
+        { k: ['moon', 'distance to moon'], t: 'The Moon', c: 'Astronomy', a: 'Mean distance: 384,400 km • Orbital period: 27.3 days', s: ['Earth’s only natural satellite, likely formed ~4.5 billion years ago from a giant impact.', 'Tidally locked to Earth, so the same near side always faces us.', 'Drives ocean tides via gravitational attraction.'] },
+        { k: ['water', 'boiling point', 'h2o', 'freezing point'], t: 'Water (H₂O)', c: 'Chemistry', a: 'Freezes: 0 °C (32 °F) • Boils: 100 °C (212 °F) at 1 atm', s: ['Molar mass: 18.015 g/mol.', 'Density peaks near 4 °C (1.00 g/cm³); ice floats because hydrogen bonds form an open crystal lattice.', 'Known as the universal solvent because of its strong molecular polarity.'] },
+        { k: ['periodic table', 'how many elements', 'gold symbol', 'atomic number'], t: 'Periodic Table of Elements', c: 'Chemistry', a: '118 confirmed chemical elements (H #1 to Og #118).', s: ['Organized by increasing atomic number (protons) and repeating electron shell properties.', 'Common symbols: H (Hydrogen), C (Carbon), N (Nitrogen), O (Oxygen), Na (Sodium), Fe (Iron), Au (Gold), Ag (Silver), Hg (Mercury).'] },
+        { k: ['avogadro', 'mole'], t: 'Avogadro’s Number', c: 'Chemistry', a: 'Nₐ = 6.02214076 × 10²³ mol⁻¹', s: ['Defines the exact number of atoms, ions, or molecules in one mole of a substance.', 'Links atomic mass units (u) to grams per mole (g/mol).'] },
+        { k: ['big bang', 'age of universe', 'universe age'], t: 'The Big Bang & Universe', c: 'Cosmology', a: 'Observable universe age: ~13.8 billion years.', s: ['The universe expanded from an extremely hot, dense initial state ~13.8 billion years ago.', 'Supported by the cosmic microwave background (CMB), Hubble’s redshift expansion, and light element abundances.', 'Estimated composition: ~68% dark energy, ~27% dark matter, ~5% ordinary matter.'] },
+        { k: ['atom', 'what is an atom', 'protons neutrons electrons'], t: 'Structure of an Atom', c: 'Chemistry / Physics', a: 'Central nucleus (protons + neutrons) surrounded by electron clouds.', s: ['Protons carry +1 charge, neutrons are neutral, and electrons carry −1 charge.', 'Atomic number = number of protons (defines the element).', 'Almost all atomic mass sits in the tiny nucleus, while volume is defined by electron orbitals.'] },
+        { k: ['newton laws', 'newtons laws', 'three laws of motion'], t: 'Newton’s Three Laws of Motion', c: 'Physics', a: '1) Inertia  2) F = ma  3) Equal & opposite reaction', s: ['1st Law: An object stays at rest or constant velocity unless acted on by a net external force.', '2nd Law: Net force equals mass times acceleration (F = ma).', '3rd Law: For every action force, there is an equal and opposite reaction force.'] },
+        { k: ['cpu', 'how does a computer work', 'binary'], t: 'How Computers Work', c: 'Computer Science', a: 'Computers process binary (0/1) electrical signals using billions of transistors.', s: ['CPU executes a fetch → decode → execute cycle using registers and an ALU.', 'RAM provides fast temporary working memory; SSD/HDD provide persistent storage.', 'Binary represents numbers in base-2 (e.g., decimal 42 = binary 101010).'] },
+        { k: ['ai', 'artificial intelligence', 'machine learning'], t: 'Artificial Intelligence (AI)', c: 'Computer Science', a: 'Software systems that perform tasks requiring reasoning, learning, or perception.', s: ['Machine Learning trains statistical models to discover patterns from data rather than hand-coded rules.', 'Deep Learning uses multi-layered neural networks trained via gradient descent and backpropagation.', 'Large Language Models predict text tokens using the Transformer attention architecture.'] },
+        { k: ['internet', 'http', 'how does internet work'], t: 'How the Internet Works', c: 'Computer Science', a: 'A global packet-switched network built on TCP/IP protocols.', s: ['DNS translates human domain names into numeric IP addresses.', 'Data is broken into packets, routed across fiber-optic cables and routers, and reassembled reliably by TCP.', 'HTTPS encrypts web traffic end-to-end using TLS.'] },
+        { k: ['big o', 'time complexity', 'algorithm complexity'], t: 'Big-O Time Complexity', c: 'Computer Science', a: 'O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ)', s: ['O(1): hash table lookup. O(log n): binary search.', 'O(n): linear scan. O(n log n): merge sort / heapsort.', 'O(n²): nested loops (bubble sort). O(2ⁿ): brute-force subsets.'] },
+        { k: ['fibonacci', 'golden ratio', 'phi'], t: 'Fibonacci Sequence & Golden Ratio', c: 'Mathematics', a: '0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89...  (φ ≈ 1.618034)', s: ['Each term equals the sum of the two preceding terms: Fₙ = Fₙ₋₁ + Fₙ₋₂.', 'The ratio Fₙ₊₁ / Fₙ converges to the golden ratio φ = (1 + √5) / 2 ≈ 1.6180339887.', 'Appears in spiral phyllotaxis, branching models, and dynamic programming benchmarks.'] },
+        { k: ['prime numbers', 'what is a prime', 'largest prime'], t: 'Prime Numbers', c: 'Number Theory', a: 'Integers > 1 divisible only by 1 and themselves (2, 3, 5, 7, 11...).', s: ['2 is the only even prime number.', 'Euclid proved around 300 BCE that there are infinitely many prime numbers.', 'Fundamental Theorem of Arithmetic: every integer > 1 factors uniquely into primes.'] },
+        { k: ['bangladesh', 'dhaka', 'capital of bangladesh'], t: 'Bangladesh', c: 'Geography', a: 'Capital: Dhaka • Currency: Bangladeshi Taka (BDT)', s: ['Located in South Asia on the fertile Ganges-Brahmaputra-Meghna delta.', 'Home to the Sundarbans, the world’s largest mangrove forest, and Cox’s Bazar beach.', 'Official language: Bengali (Bangla).'] },
+        { k: ['capital of japan', 'tokyo', 'japan'], t: 'Japan', c: 'Geography', a: 'Capital: Tokyo • Currency: Japanese Yen (JPY)', s: ['An island nation in East Asia consisting of four main islands: Honshu, Hokkaido, Kyushu, and Shikoku.', 'Tokyo is the world’s most populous metropolitan area.'] },
+        { k: ['capital of france', 'paris', 'france'], t: 'France', c: 'Geography', a: 'Capital: Paris • Currency: Euro (EUR)', s: ['Located in Western Europe, known for the Eiffel Tower, Louvre Museum, and Seine River.'] },
+        { k: ['capital of usa', 'capital of united states', 'washington'], t: 'United States', c: 'Geography', a: 'Capital: Washington, D.C. • Currency: US Dollar (USD)', s: ['A federal republic of 50 states in North America.'] },
+        { k: ['capital of uk', 'london', 'britain'], t: 'United Kingdom', c: 'Geography', a: 'Capital: London • Currency: Pound Sterling (GBP)', s: ['Comprises England, Scotland, Wales, and Northern Ireland.'] },
+        { k: ['capital of india', 'new delhi', 'india'], t: 'India', c: 'Geography', a: 'Capital: New Delhi • Currency: Indian Rupee (INR)', s: ['Most populous country in the world, located in South Asia.'] },
+        { k: ['capital of china', 'beijing', 'china'], t: 'China', c: 'Geography', a: 'Capital: Beijing • Currency: Renminbi / Yuan (CNY)', s: ['Located in East Asia; home to the Great Wall and Yangtze River.'] },
+        { k: ['everest', 'tallest mountain', 'highest mountain'], t: 'Mount Everest', c: 'Geography', a: '8,848.86 meters (29,031.7 feet) above sea level.', s: ['Located in the Himalayas on the border between Nepal and Tibet (China).', 'Called Sagarmatha in Nepali and Chomolungma in Tibetan.'] },
+        { k: ['deepest ocean', 'mariana trench'], t: 'Mariana Trench', c: 'Geography', a: 'Challenger Deep ≈ 10,984 meters (36,037 ft) deep.', s: ['Located in the western Pacific Ocean — the deepest known point on Earth.'] },
+        { k: ['continents', 'how many continents'], t: 'The 7 Continents', c: 'Geography', a: 'Asia, Africa, North America, South America, Antarctica, Europe, Australia (Oceania).', s: ['Asia is the largest by both land area and population.'] },
+        { k: ['telephone', 'who invented the telephone', 'graham bell'], t: 'Invention of the Telephone', c: 'History', a: 'Alexander Graham Bell (patented 1876).', s: ['Antonio Meucci and Elisha Gray also developed early voice-transmission concepts.', 'Bell’s first famous transmitted words were: “Mr. Watson, come here, I want to see you.”'] },
+        { k: ['electricity', 'thomas edison', 'nikola tesla'], t: 'Electricity & AC/DC', c: 'History / Physics', a: 'Key pioneers: Benjamin Franklin, Michael Faraday, Thomas Edison, Nikola Tesla.', s: ['Faraday discovered electromagnetic induction (1831), enabling electric generators.', 'Tesla championed alternating current (AC) for efficient long-distance power grids; Edison championed direct current (DC).'] },
+        { k: ['mitochondria', 'powerhouse of the cell'], t: 'Mitochondria', c: 'Biology', a: 'Often called the “powerhouse of the cell” — produces ATP energy.', s: ['Converts glucose and oxygen into ATP via cellular respiration.', 'Contains its own small circular DNA, supporting endosymbiotic origin theory.'] },
+        { k: ['human body', 'how many bones', 'blood types'], t: 'Human Body Facts', c: 'Biology', a: '206 adult bones • ~37 trillion cells • Normal temp ~37 °C (98.6 °F)', s: ['Four main blood groups: A, B, AB, and O (each + or − for Rh factor).', 'Heart beats roughly 60–100 times per minute at rest.'] },
+        { k: ['thermodynamics', 'entropy', 'laws of thermodynamics'], t: 'Laws of Thermodynamics', c: 'Physics', a: 'Energy is conserved (1st) and total entropy tends to increase (2nd).', s: ['0th Law: Defines thermal equilibrium and temperature.', '1st Law: ΔU = Q − W (conservation of energy).', '2nd Law: Heat flows spontaneously from hot to cold; entropy of an isolated system never decreases.', '3rd Law: Entropy approaches a constant minimum at absolute zero (0 K = −273.15 °C).'] },
+        { k: ['tiger', 'who is tiger', 'about tiger', 'what can you do'], t: 'Meet BrightMath', c: 'Assistant', a: 'I can add, subtract, solve hard calculus/algebra/matrices, and tackle world questions!', s: ['Basic math: type 245 + 897 - 120 or arbitrary huge integers like 99999999999999999999 + 1.', 'Difficult math: solve quadratic/cubic equations, 2×2 systems, derivatives, integrals, limits, matrices, stats & prime factors.', 'World questions: ask science, space, CS, geography, or enable live Wikipedia / Gemini API in Settings for open-world Q&A.'] },
+        { k: ['shakespeare', 'hamlet', 'romeo and juliet'], t: 'William Shakespeare', c: 'Literature', a: 'English playwright & poet (1564–1616) who wrote ~39 plays and 154 sonnets.', s: ['Major tragedies: Hamlet, Macbeth, King Lear, Othello, Romeo and Juliet.', 'Introduced hundreds of everyday English words and phrases.'] },
+        { k: ['climate change', 'greenhouse effect', 'global warming'], t: 'Climate Change & Greenhouse Effect', c: 'Earth Science', a: 'Greenhouse gases (CO₂, CH₄, H₂O) trap outgoing infrared heat in the atmosphere.', s: ['A natural greenhouse effect keeps Earth habitable (~15 °C average instead of −18 °C).', 'Burning fossil fuels increases atmospheric CO₂, driving measurable global warming and sea-level rise.'] },
+        { k: ['evolution', 'charles darwin', 'natural selection'], t: 'Evolution by Natural Selection', c: 'Biology', a: 'Inherited traits that boost survival and reproduction become more common over generations.', s: ['Proposed independently by Charles Darwin and Alfred Russel Wallace in 1858.', 'Mutations create genetic variation; environment selects beneficial adaptations.'] },
+        { k: ['inflation', 'compound interest', 'finance'], t: 'Compound Interest vs Inflation', c: 'Finance', a: 'A = P(1 + r/n)ⁿᵗ  •  Real Return ≈ Nominal Return − Inflation', s: ['Compound interest earns interest on both the initial principal and previously accumulated interest.', 'Rule of 72: years to double ≈ 72 ÷ annual interest rate (%).'] },
+      ];
+
+      function searchEncyclopedia(query) {
+        const q = query.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!q) return null;
+        let best = null, bestScore = 0;
+        const qWords = q.split(' ').filter(w => w.length > 1 && !['what', 'is', 'the', 'are', 'how', 'why', 'who', 'can', 'you', 'tell', 'me', 'about', 'explain', 'of', 'in', 'a', 'an', 'to', 'for', 'and', 'does', 'do', 'give', 'value'].includes(w));
+        for (const entry of ENCYCLOPEDIA) {
+          let score = 0;
+          for (const kw of entry.k) {
+            if (q.includes(kw)) score += 10 + kw.length * 0.4;
+            else {
+              const kwWords = kw.split(' ');
+              const hits = kwWords.filter(w => qWords.includes(w)).length;
+              if (hits === kwWords.length && hits > 0) score += 8;
+              else score += hits * 2.5;
+            }
+          }
+          if (entry.t.toLowerCase() === q) score += 20;
+          if (score > bestScore) { bestScore = score; best = entry; }
+        }
+        return bestScore >= 6 ? best : null;
+      }
+
+      // ============================================================
+      // 7. UNIVERSAL SOLVER ROUTER (ASK TIGER)
+      // ============================================================
+      async function solveUniversal(rawQuery) {
+        const q = rawQuery.trim();
+        if (!q) return null;
+        const lower = q.toLowerCase();
+
+        // A. Direct System of 2x2 equations: "solve 3x + 2y = 12, x - y = -1"
+        const sysMatch = q.match(/(?:solve\s+)?([^,;]+=\s*[^,;]+)[,;]\s*([^,;]+=\s*[^,;]+)/i);
+        if (sysMatch && /[x]/i.test(sysMatch[1] + sysMatch[2]) && /[y]/i.test(sysMatch[1] + sysMatch[2])) {
+          const parseLinXY = (eq) => {
+            const [L, R] = eq.split('=');
+            const f = (x, y) => evalAST(parseAST(L), { x, y }, 'rad') - evalAST(parseAST(R), { x, y }, 'rad');
+            const d0 = f(0, 0);
+            const a = f(1, 0) - d0;
+            const b = f(0, 1) - d0;
+            const c = -d0;
+            return [a, b, c];
+          };
+          try {
+            const [a1, b1, c1] = parseLinXY(sysMatch[1]);
+            const [a2, b2, c2] = parseLinXY(sysMatch[2]);
+            const res = solve2x2System(a1, b1, c1, a2, b2, c2);
+            return { badge: '2×2 System', title: 'Linear System Solved', answer: res.answer, steps: res.steps, followUps: ['solve 2x^2 - 5x - 3 = 0', 'det([[3,2],[1,-1]])'] };
+          } catch { /* continue */ }
+        }
+
+        // B. Symbolic Derivative: "derivative of ...", "diff ...", "d/dx ..."
+        const derivMatch = q.match(/^(?:find\s+(?:the\s+)?)?(?:derivative\s+of|differentiate|diff|d\/dx)\s+(.+)$/i);
+        if (derivMatch) {
+          try {
+            const expr = derivMatch[1].replace(/\?$/, '').trim();
+            const ast = parseAST(expr);
+            const rawD = diffAST(ast, 'x');
+            const simp = simplifyAST(rawD);
+            const simpStr = astToStr(simp);
+            return {
+              badge: 'Calculus · d/dx',
+              title: `Derivative of ${expr}`,
+              answer: `f'(x) = ${simpStr}`,
+              steps: [
+                `Original function: f(x) = ${astToStr(ast)}`,
+                `Apply differentiation rules (power, sum, product, quotient, chain) with respect to x.`,
+                `Simplified derivative: f'(x) = ${simpStr}`,
+                `Tip: Open "Plot Graph" below to compare f(x) and f'(x) visually.`,
+              ],
+              plotExpr: expr,
+              showDeriv: true,
+              followUps: [`integrate ${expr} from 0 to 2`, `limit of ${expr} as x -> 1`],
+            };
+          } catch (err) { /* fall through */ }
+        }
+
+        // C. Definite Integral: "integrate <expr> from <a> to <b>"
+        const intMatch = q.match(/^(?:integrate|integral\s+of)\s+(.+?)\s+from\s+(-?\S+)\s+to\s+(-?\S+)$/i);
+        if (intMatch) {
+          try {
+            const expr = intMatch[1].trim();
+            const a = evalAST(parseAST(intMatch[2]), {}, 'rad');
+            const b = evalAST(parseAST(intMatch[3]), {}, 'rad');
+            const ast = parseAST(expr);
+            const fn = (x) => evalAST(ast, { x }, 'rad');
+            const val = simpsonIntegrate(fn, a, b, 600);
+            const frac = toFraction(val);
+            return {
+              badge: 'Calculus · ∫',
+              title: `Definite Integral from ${fmtNum(a)} to ${fmtNum(b)}`,
+              answer: `∫ f(x) dx ≈ ${fmtNum(val)}${frac ? ` (= ${frac})` : ''}`,
+              steps: [
+                `Integrand: f(x) = ${astToStr(ast)} over [${fmtNum(a)}, ${fmtNum(b)}]`,
+                `Computed via composite Simpson’s rule with 600 subintervals.`,
+                `Approximate signed area under the curve = ${fmtNum(val, 10)}${frac ? ` (exact fraction ≈ ${frac})` : ''}.`,
+              ],
+              plotExpr: expr,
+              shade: [a, b],
+              followUps: [`derivative of ${expr}`],
+            };
+          } catch { /* fall through */ }
+        }
+
+        // D. Limit: "limit of <expr> as x -> <a>"
+        const limMatch = q.match(/^(?:limit\s+of|lim)\s+(.+?)\s+(?:as\s+)?x\s*(?:->|→|to)\s*(-?\S+)$/i);
+        if (limMatch) {
+          try {
+            const expr = limMatch[1].trim();
+            const a = evalAST(parseAST(limMatch[2]), {}, 'rad');
+            const ast = parseAST(expr);
+            const fn = (x) => evalAST(ast, { x }, 'rad');
+            const h = 1e-6;
+            const left = fn(a - h), right = fn(a + h);
+            const agree = Number.isFinite(left) && Number.isFinite(right) && Math.abs(left - right) < 1e-3;
+            const avg = (left + right) / 2;
+            const frac = agree ? toFraction(avg) : null;
+            return {
+              badge: 'Calculus · Limit',
+              title: `Limit of ${expr} as x → ${fmtNum(a)}`,
+              answer: agree ? `${fmtNum(avg, 7)}${frac ? ` (≈ ${frac})` : ''}` : `Left: ${fmtNum(left, 6)}, Right: ${fmtNum(right, 6)} (DNE / diverges)`,
+              steps: [
+                `Approach from left: f(${fmtNum(a)} − 10⁻⁶) = ${fmtNum(left, 8)}`,
+                `Approach from right: f(${fmtNum(a)} + 10⁻⁶) = ${fmtNum(right, 8)}`,
+                agree ? `Both one-sided limits agree → limit ≈ ${fmtNum(avg, 8)}` : `One-sided limits differ or diverge.`,
+              ],
+              plotExpr: expr,
+            };
+          } catch { /* fall through */ }
+        }
+
+        // E. Matrix shorthand: det([[1,2],[3,4]]) or inv([[2,1],[5,3]])
+        const matMatch = q.match(/^(det|inv|transpose|trans)\s*\(\s*(\[\[.+?\]\])\s*\)$/i);
+        if (matMatch) {
+          try {
+            const op = matMatch[1].toLowerCase();
+            const M = JSON.parse(matMatch[2]);
+            if (Array.isArray(M) && (M.length === 2 || M.length === 3) && M.every(r => Array.isArray(r) && r.length === M.length)) {
+              if (op === 'det') {
+                const d = matDet(M);
+                return { badge: 'Matrix', title: 'Matrix Determinant', answer: `det(M) = ${fmtNum(d)}`, steps: [`Computed ${M.length}×${M.length} determinant = ${fmtNum(d)}.`], matrixNode: formatMatNode(M) };
+              }
+              if (op === 'inv') {
+                const inv = matInv(M);
+                return { badge: 'Matrix', title: 'Matrix Inverse', answer: inv ? 'M⁻¹ computed' : 'Singular (no inverse)', steps: [inv ? `det(M) = ${fmtNum(matDet(M))} ≠ 0, so inverse exists.` : 'det(M) = 0 — matrix is not invertible.'], matrixNode: inv ? formatMatNode(inv) : null };
+              }
+              const tr = matTrans(M);
+              return { badge: 'Matrix', title: 'Matrix Transpose', answer: 'Mᵀ computed', steps: ['Swapped rows and columns.'], matrixNode: formatMatNode(tr) };
+            }
+          } catch { /* fall through */ }
+        }
+
+        // F. Single Equation solver: "solve 2x^2 - 5x - 3 = 0" or "2x + 5 = 17"
+        if (q.includes('=') && !q.includes('==') && /[x]/i.test(q) && !/mean|median|area|volume|convert/i.test(lower)) {
+          const cleaned = q.replace(/^(?:solve\s+(?:for\s+x\s*:\s*)?)/i, '').replace(/\?$/, '').trim();
+          const parts = cleaned.split('=');
+          if (parts.length === 2 && parts[0].trim() && parts[1].trim()) {
+            try {
+              const coeffs = extractPolyCoeffs(parts[0], parts[1]);
+              if (coeffs) {
+                const res = solvePolynomialCoeffs(coeffs[0], coeffs[1], coeffs[2], coeffs[3]);
+                return { badge: 'Algebra', title: res.title, answer: res.answer, steps: res.steps, plotExpr: `(${parts[0]}) - (${parts[1]})`, followUps: [`derivative of (${parts[0]})`] };
+              }
+              // Non-polynomial numerical root finder!
+              const lAst = parseAST(parts[0]), rAst = parseAST(parts[1]);
+              const fn = (x) => evalAST(lAst, { x }, 'rad') - evalAST(rAst, { x }, 'rad');
+              const roots = findRootsNumeric(fn, -40, 40);
+              const preview = roots.slice(0, 8).map(r => `x ≈ ${fmtNum(r, 6)}`).join(',  ') + (roots.length > 8 ? `  … (+${roots.length - 8} more)` : '');
+              return {
+                badge: 'Numerical Solver',
+                title: `Solved ${cleaned} on [−40, 40]`,
+                answer: roots.length ? preview : 'No real root found in [−40, 40]',
+                steps: [
+                  'Scanned 600 intervals and refined sign changes via 50 bisection steps.',
+                  roots.length ? `All ${roots.length} roots found: ${roots.map(r => fmtNum(r, 6)).join(', ')}` : 'Try plotting the difference curve in Graph Plotter to inspect intersections.',
+                ],
+                plotExpr: `(${parts[0]}) - (${parts[1]})`,
+              };
+            } catch { /* fall through */ }
+          }
+        }
+
+        // G. Number Theory: prime factors, is X prime, gcd, lcm
+        const pfMatch = q.match(/^(?:prime\s+)?factor(?:s|ize|ization)?\s+(?:of\s+)?(\d+)$/i);
+        if (pfMatch) {
+          const n = parseInt(pfMatch[1], 10);
+          const fs = primeFactors(n);
+          const counts = new Map();
+          fs.forEach(p => counts.set(p, (counts.get(p) || 0) + 1));
+          const pretty = [...counts.entries()].map(([p, c]) => c > 1 ? `${p}^${c}` : `${p}`).join(' × ');
+          return {
+            badge: 'Number Theory',
+            title: `Prime Factorization of ${n}`,
+            answer: fs.length ? pretty : `${n}`,
+            steps: [n < 2 ? `${n} has no prime factorization.` : `Repeated trial division yields: ${fs.join(' × ')}`, `Total divisors: ${[...counts.values()].reduce((a, c) => a * (c + 1), 1)}`],
+          };
+        }
+        const primeCheck = q.match(/^is\s+(\d+)\s+(?:a\s+)?prime\??$/i);
+        if (primeCheck) {
+          const n = parseInt(primeCheck[1], 10);
+          const p = isPrime(n);
+          const fs = p ? [] : primeFactors(n);
+          return {
+            badge: 'Number Theory',
+            title: `Primality Test: ${n}`,
+            answer: p ? `YES — ${n} is prime` : `NO — ${n} is composite`,
+            steps: [p ? `No integer divisor found between 2 and √${n} (≈ ${fmtNum(Math.sqrt(n), 4)}).` : `Factors: ${fs.join(' × ')}`],
+          };
+        }
+        const gcdMatch = q.match(/^(gcd|lcm)\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)$/i);
+        if (gcdMatch) {
+          const fn = gcdMatch[1].toLowerCase(), a = parseInt(gcdMatch[2], 10), b = parseInt(gcdMatch[3], 10);
+          const val = fn === 'gcd' ? gcd(a, b) : lcm(a, b);
+          return { badge: 'Number Theory', title: `${fn.toUpperCase()}(${a}, ${b})`, answer: `${val}`, steps: [`GCD(${a}, ${b}) = ${gcd(a, b)}`, `LCM(${a}, ${b}) = (${a} × ${b}) / GCD = ${lcm(a, b)}`] };
+        }
+
+        // H. Statistics query: "mean, median, std of 12, 15, 20, ..."
+        const statsMatch = q.match(/^(?:mean|average|avg|median|mode|std|standard deviation|variance|stats)(?:[\s,and]+(?:mean|average|avg|median|mode|std|standard deviation|variance|stats))*\s+(?:of|for)\s+([-\d.,\s]+)$/i);
+        if (statsMatch) {
+          const nums = statsMatch[1].match(/-?\d+(?:\.\d+)?/g)?.map(Number) || [];
+          if (nums.length >= 2) {
+            const st = analyzeStats(nums);
+            return {
+              badge: 'Statistics',
+              title: `Statistical Summary (${st.n} values)`,
+              answer: `Mean = ${fmtNum(st.mean)}  |  Median = ${fmtNum(st.median)}  |  Std = ${fmtNum(st.popStd)}`,
+              steps: [
+                `Sorted data: ${st.sorted.join(', ')}`,
+                `Sum = ${fmtNum(st.sum)}, Count n = ${st.n}, Range = ${fmtNum(st.range)} (${fmtNum(st.min)} to ${fmtNum(st.max)})`,
+                `Mode = ${st.modes.length ? st.modes.join(', ') : 'None (all unique)'}`,
+                `Population Variance σ² = ${fmtNum(st.popVar)}, Sample Std s = ${fmtNum(st.sampStd)}`,
+              ],
+            };
+          }
+        }
+
+        // I. Percentage natural language: "15% of 480", "what percent is 45 of 180"
+        const pctOf = q.match(/^(?:what\s+is\s+)?(-?\d+(?:\.\d+)?)\s*%\s+of\s+(-?\d+(?:\.\d+)?)\??$/i);
+        if (pctOf) {
+          const p = parseFloat(pctOf[1]), base = parseFloat(pctOf[2]);
+          const ans = (p / 100) * base;
+          return { badge: 'Percentage', title: `${p}% of ${base}`, answer: fmtNum(ans), steps: [`Convert ${p}% to decimal: ${p} / 100 = ${fmtNum(p / 100)}`, `Multiply: ${fmtNum(p / 100)} × ${base} = ${fmtNum(ans)}`] };
+        }
+        const whatPct = q.match(/^what\s+percent\s+(?:is\s+)?(-?\d+(?:\.\d+)?)\s+(?:of|out\s+of)\s+(-?\d+(?:\.\d+)?)\??$/i);
+        if (whatPct) {
+          const part = parseFloat(whatPct[1]), whole = parseFloat(whatPct[2]);
+          if (whole !== 0) {
+            const ans = (part / whole) * 100;
+            return { badge: 'Percentage', title: `${part} as % of ${whole}`, answer: `${fmtNum(ans)}%`, steps: [`Divide part by whole: ${part} / ${whole} = ${fmtNum(part / whole)}`, `Multiply by 100: ${fmtNum(ans)}%`] };
+          }
+        }
+
+        // J. Unit conversion: "convert 100 km to miles" or "37 C to F"
+        const unitMatch = q.match(/^(?:convert\s+)?(-?\d+(?:\.\d+)?)\s*([a-zA-Z°/]+)\s+(?:to|in|into)\s+([a-zA-Z°/]+)\??$/i);
+        if (unitMatch) {
+          const val = parseFloat(unitMatch[1]);
+          const fKey = unitMatch[2].replace(/°/g, '').toLowerCase();
+          const tKey = unitMatch[3].replace(/°/g, '').toLowerCase();
+          const fm = UNIT_ALIASES[fKey], tm = UNIT_ALIASES[tKey];
+          if (fm && tm && fm[0] === tm[0]) {
+            const out = convertUnit(fm[0], val, fm[1], tm[1]);
+            return { badge: 'Unit Conversion', title: `${val} ${fm[1]} → ${tm[1]}`, answer: `${fmtNum(out)} ${tm[1]}`, steps: [`Category: ${fm[0]}`, `${val} ${fm[1]} = ${fmtNum(out)} ${tm[1]}`] };
+          }
+        }
+
+        // K. Finance / Geometry / Physics Word Problems
+        const ciMatch = q.match(/compound\s+interest.*?(?:on|of|\$|£|৳)?\s*(\d+(?:\.\d+)?).*?(\d+(?:\.\d+)?)\s*%.*?(\d+(?:\.\d+)?)\s*(?:years?|yrs?)/i);
+        if (ciMatch) {
+          const P = parseFloat(ciMatch[1]), r = parseFloat(ciMatch[2]) / 100, t = parseFloat(ciMatch[3]);
+          const A = P * Math.pow(1 + r, t);
+          return {
+            badge: 'Finance',
+            title: 'Compound Interest (Annual)',
+            answer: `Total = ${fmtNum(A, 6)}  (Interest = ${fmtNum(A - P, 6)})`,
+            steps: [`Formula: A = P(1 + r)ᵗ`, `A = ${P} × (1 + ${r})^${t} = ${fmtNum(A, 8)}`, `Interest earned = A − P = ${fmtNum(A - P, 8)}`],
+          };
+        }
+        const speedMatch = q.match(/(\d+(?:\.\d+)?)\s*(km|m|mi|miles|meters|kilometers)\s+in\s+(\d+(?:\.\d+)?)\s*(h|hr|hrs|hours?|min|minutes?|s|sec|seconds?)/i);
+        if (speedMatch && /speed|fast|velocity/i.test(lower)) {
+          const d = parseFloat(speedMatch[1]), du = speedMatch[2], t = parseFloat(speedMatch[3]), tu = speedMatch[4];
+          const v = d / t;
+          return {
+            badge: 'Word Problem · Physics',
+            title: 'Average Speed',
+            answer: `${fmtNum(v)} ${du}/${tu}`,
+            steps: [`Identify known values: Distance d = ${d} ${du}, Time t = ${t} ${tu}`, `Apply formula: Speed v = d / t`, `Compute: v = ${d} / ${t} = ${fmtNum(v)} ${du}/${tu}`],
+          };
+        }
+        const circleMatch = q.match(/(?:area|circumference)\s+of\s+(?:a\s+)?circle.*?(?:radius|r)\s*(?:=|of|is)?\s*(\d+(?:\.\d+)?)/i);
+        if (circleMatch) {
+          const r = parseFloat(circleMatch[1]);
+          const A = Math.PI * r * r, C = 2 * Math.PI * r;
+          return {
+            badge: 'Geometry',
+            title: `Circle (radius r = ${r})`,
+            answer: /circumference/i.test(lower) ? `C = ${fmtNum(C)}` : `A = ${fmtNum(A)}`,
+            steps: [`Area A = πr² = π × ${r}² = ${fmtNum(A)}`, `Circumference C = 2πr = 2π × ${r} = ${fmtNum(C)}`],
+          };
+        }
+        const hypMatch = q.match(/hypotenuse\s+(?:of|for)\s+(\d+(?:\.\d+)?)\s*(?:,|and)\s*(\d+(?:\.\d+)?)/i);
+        if (hypMatch) {
+          const a = parseFloat(hypMatch[1]), b = parseFloat(hypMatch[2]);
+          const c = Math.sqrt(a * a + b * b);
+          return { badge: 'Geometry', title: 'Pythagorean Hypotenuse', answer: `c = ${fmtNum(c)}`, steps: [`c = √(a² + b²) = √(${a}² + ${b}²)`, `c = √(${fmtNum(a * a)} + ${fmtNum(b * b)}) = √${fmtNum(a * a + b * b)} = ${fmtNum(c)}`] };
+        }
+        const sphMatch = q.match(/volume\s+of\s+(?:a\s+)?sphere.*?(?:radius|r)\s*(?:=|of|is)?\s*(\d+(?:\.\d+)?)/i);
+        if (sphMatch) {
+          const r = parseFloat(sphMatch[1]);
+          const V = (4 / 3) * Math.PI * r ** 3;
+          return { badge: 'Geometry', title: `Sphere Volume (r = ${r})`, answer: `V = ${fmtNum(V)}`, steps: [`Formula: V = (4/3)πr³`, `V = (4/3) × π × ${r}³ = ${fmtNum(V)}`] };
+        }
+        const forceMatch = q.match(/force.*?mass\s*(\d+(?:\.\d+)?).*?accel(?:eration)?\s*(\d+(?:\.\d+)?)/i);
+        if (forceMatch) {
+          const m = parseFloat(forceMatch[1]), a = parseFloat(forceMatch[2]);
+          return { badge: 'Physics', title: 'Newton’s 2nd Law (F = ma)', answer: `F = ${fmtNum(m * a)} N`, steps: [`F = m × a = ${m} × ${a} = ${fmtNum(m * a)} Newtons`] };
+        }
+        const keMatch = q.match(/kinetic\s+energy.*?mass\s*(\d+(?:\.\d+)?).*?(?:velocity|speed)\s*(\d+(?:\.\d+)?)/i);
+        if (keMatch) {
+          const m = parseFloat(keMatch[1]), v = parseFloat(keMatch[2]);
+          const ke = 0.5 * m * v * v;
+          return { badge: 'Physics', title: 'Kinetic Energy (KE = ½mv²)', answer: `KE = ${fmtNum(ke)} J`, steps: [`KE = 0.5 × ${m} × ${v}² = 0.5 × ${m} × ${fmtNum(v * v)} = ${fmtNum(ke)} Joules`] };
+        }
+        const voltMatch = q.match(/voltage.*?current\s*(\d+(?:\.\d+)?).*?resistance\s*(\d+(?:\.\d+)?)/i);
+        if (voltMatch) {
+          const I = parseFloat(voltMatch[1]), R = parseFloat(voltMatch[2]);
+          return { badge: 'Physics', title: 'Ohm’s Law (V = IR)', answer: `V = ${fmtNum(I * R)} V`, steps: [`V = I × R = ${I} × ${R} = ${fmtNum(I * R)} Volts`] };
+        }
+
+        // L. Direct natural-language arithmetic ("what is 12 plus 34", "subtract 15 from 40")
+        let mathCandidate = q.replace(/^(?:what\s+is|calculate|compute|evaluate|find)\s+/i, '').replace(/\?$/, '').trim();
+        mathCandidate = mathCandidate
+          .replace(/\bplus\b/gi, '+')
+          .replace(/\bminus\b/gi, '-')
+          .replace(/\btimes\b|\bmultiplied\s+by\b/gi, '*')
+          .replace(/\bdivided\s+by\b|\bover\b/gi, '/')
+          .replace(/\bmod\b/gi, '');
+        const subFrom = q.match(/^subtract\s+(\d+(?:\.\d+)?)\s+from\s+(\d+(?:\.\d+)?)\??$/i);
+        if (subFrom) mathCandidate = `${subFrom[2]} - ${subFrom[1]}`;
+        const addAnd = q.match(/^add\s+(\d+(?:\.\d+)?)\s+(?:and|to)\s+(\d+(?:\.\d+)?)\??$/i);
+        if (addAnd) mathCandidate = `${addAnd[1]} + ${addAnd[2]}`;
+
+        // Try direct expression evaluation (including BigInt for huge exact integers!)
+        if (/^[\d\s+\-*/^().,!%π√²³e]+$/i.test(mathCandidate) || /^(?:sin|cos|tan|asin|acos|atan|sqrt|cbrt|abs|ln|log|log2|exp|floor|ceil|round|pi|e|\d|\s|[+\-*/^()!%.])+$/i.test(mathCandidate)) {
+          try {
+            const ast = parseAST(mathCandidate);
+            if (hasLargeInt(ast)) {
+              const big = tryEvalBigInt(ast);
+              if (big !== null) {
+                state.lastAns = big.toString();
+                return {
+                  badge: 'Exact BigInt Math',
+                  title: 'Arbitrary-Precision Integer Result',
+                  answer: big.toString(),
+                  steps: [
+                    `Expression: ${mathCandidate}`,
+                    `Evaluated with exact arbitrary-precision BigInt arithmetic (no rounding error!).`,
+                    `Digits in answer: ${big.toString().replace('-', '').length}`,
+                  ],
+                };
+              }
+            }
+            const val = evalAST(ast, {}, state.angleMode);
+            if (typeof val === 'number' && !Number.isNaN(val)) {
+              const formatted = fmtNum(val);
+              const frac = toFraction(val);
+              state.lastAns = Number.isFinite(val) ? String(val) : '0';
+              const steps = [
+                `Parsed expression: ${astToStr(ast)}`,
+                `Angle mode: ${state.angleMode.toUpperCase()}`,
+                `Evaluated result: ${formatted}${frac ? ` (exact fraction: ${frac})` : ''}`,
+              ];
+              return { badge: 'Exact Math', title: 'Calculation Complete', answer: formatted, frac, steps };
+            }
+          } catch { /* fall through to encyclopedia */ }
+        }
+
+        // M. Built-in World Encyclopedia lookup
+        const enc = searchEncyclopedia(q);
+        if (enc) {
+          return {
+            badge: `Knowledge · ${enc.c}`,
+            title: enc.t,
+            answer: enc.a,
+            steps: enc.s,
+            followUps: ['derivative of x^3', 'what is a black hole?', 'speed of light'],
+          };
+        }
+
+        // N. Optional Gemini Live AI lookup (only if user configured API key in Settings)
+        if (state.apiKey && state.apiKey.trim().length > 15) {
+          try {
+            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey.trim())}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: `You are BrightMath, a clear, accurate tutor. Solve or answer concisely with clear numbered steps:\n\n${q}` }] }],
+              }),
+            });
+            if (resp.ok) {
+              const data = await resp.json();
+              const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+              if (text) {
+                const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+                return {
+                  badge: 'BrightMath Live AI (Gemini)',
+                  title: q.slice(0, 72),
+                  answer: lines[0].replace(/^#+\s*/, '').replace(/\*\*/g, ''),
+                  steps: lines.slice(1).map(l => l.replace(/^\*+\s*/, '').replace(/\*\*/g, '')).slice(0, 12),
+                };
+              }
+            }
+          } catch { /* graceful fallback below */ }
+        }
+
+        // O. Optional Live Wikipedia Summary lookup (only if user enabled in Settings)
+        if (state.enableWiki) {
+          const cleanTopic = q.replace(/^(?:what\s+is|who\s+is|who\s+was|tell\s+me\s+about|explain)\s+(?:a\s+|an\s+|the\s+)?/i, '').replace(/\?$/, '').trim();
+          try {
+            const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cleanTopic.replace(/\s+/g, '_'))}`;
+            const resp = await fetch(url);
+            if (resp.ok) {
+              const data = await resp.json();
+              if (data.extract) {
+                return {
+                  badge: 'Live Wikipedia',
+                  title: data.title || cleanTopic,
+                  answer: data.description || 'Summary retrieved from Wikipedia',
+                  steps: [data.extract],
+                };
+              }
+            }
+          } catch { /* graceful fallback below */ }
+        }
+
+        // P. Honest offline guidance when unmatched
+        return {
+          badge: 'Offline Guidance',
+          title: 'BrightMath couldn’t match that question locally yet',
+          answer: 'Open Settings to enable Live Wikipedia or add a Gemini API key for open-world questions.',
+          steps: [
+            'For math: try expressions like "245 + 897 - 120", "solve 2x^2 - 5x - 3 = 0", "derivative of x^3*sin(x)", or "integrate x^2 from 0 to 4".',
+            'For units/stats: try "convert 100 km to miles" or "mean, median, std of 10, 20, 30, 40".',
+            'For open-world questions (history, medicine, essays, news, coding), enable live lookup or your own Gemini API key in Settings.',
+          ],
+          followUps: ['solve 3x + 2y = 12, x - y = -1', 'what is photosynthesis?', 'prime factors of 360'],
+        };
+      }
+
+      // ============================================================
+      // 8. UI RENDERING: ASK TIGER, HISTORY, TABS
+      // ============================================================
+      function renderSolution(sol, query) {
+        const container = document.getElementById('solutionContainer');
+        container.textContent = '';
+        if (!sol) return;
+
+        const card = el('article', { class: 'rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3 panel-enter' });
+
+        // Top badge row
+        const header = el('div', { class: 'flex flex-wrap items-center justify-between gap-2' }, [
+          el('div', { class: 'flex items-center gap-2 flex-wrap' }, [
+            el('span', { class: 'text-xs font-semibold px-2.5 py-0.5 rounded-full text-white', style: 'background:#ea580c', text: sol.badge }),
+            el('h2', { class: 'text-sm font-semibold', text: sol.title }),
+          ]),
+          el('button', {
+            type: 'button',
+            class: 'pill-btn text-xs',
+            text: 'Copy Answer',
+            onclick: async (ev) => {
+              try {
+                await navigator.clipboard.writeText(sol.answer);
+                ev.currentTarget.textContent = 'Copied!';
+                setTimeout(() => { ev.currentTarget.textContent = 'Copy Answer'; }, 1200);
+              } catch {
+                ev.currentTarget.textContent = 'Copy blocked';
+              }
+            },
+          }),
+        ]);
+        card.appendChild(header);
+
+        // Main answer readout
+        const ansBox = el('div', { class: 'rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1' }, [
+          el('div', { class: 'text-xs text-[var(--muted-foreground)] font-mono break-words', text: query }),
+          el('div', { class: 'text-lg sm:text-xl font-bold font-mono tabular-nums break-words', text: sol.answer }),
+          sol.frac ? el('div', { class: 'text-xs text-[var(--muted-foreground)] font-mono', text: `Exact fraction: ${sol.frac}` }) : null,
+        ]);
+        card.appendChild(ansBox);
+
+        // Optional matrix output
+        if (sol.matrixNode) card.appendChild(sol.matrixNode);
+
+        // Steps list
+        if (sol.steps && sol.steps.length) {
+          const stepTitle = el('div', { class: 'text-xs font-semibold text-[var(--muted-foreground)] pt-1', text: 'Step-by-step explanation' });
+          const ol = el('ol', { class: 'space-y-1.5 text-xs pl-5 list-decimal text-[var(--foreground)]' });
+          for (const st of sol.steps) ol.appendChild(el('li', { class: 'leading-relaxed break-words', text: st }));
+          card.appendChild(stepTitle);
+          card.appendChild(ol);
+        }
+
+        // Action row (Plot Graph shortcut + Follow-up chips)
+        const actions = el('div', { class: 'flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border)]' });
+        if (sol.plotExpr) {
+          actions.appendChild(el('button', {
+            type: 'button',
+            class: 'px-3 py-1.5 rounded-lg text-xs font-semibold text-white cursor-pointer',
+            style: 'background:#ea580c',
+            text: 'Open in Graph Plotter',
+            onclick: () => {
+              document.getElementById('plotEq1').value = sol.plotExpr;
+              document.getElementById('showDerivCheck').checked = Boolean(sol.showDeriv);
+              if (sol.shade) {
+                document.getElementById('showShadeCheck').checked = true;
+                document.getElementById('shadeA').value = sol.shade[0];
+                document.getElementById('shadeB').value = sol.shade[1];
+              } else {
+                document.getElementById('showShadeCheck').checked = false;
+              }
+              switchTab('tab-graph');
+              drawGraph();
+            },
+          }));
+        }
+        if (sol.followUps && sol.followUps.length) {
+          for (const fq of sol.followUps) {
+            actions.appendChild(el('button', {
+              type: 'button',
+              class: 'pill-btn text-xs',
+              text: fq,
+              onclick: () => {
+                document.getElementById('askInput').value = fq;
+                runAsk(fq);
+              },
+            }));
+          }
+        }
+        if (actions.children.length) card.appendChild(actions);
+
+        container.appendChild(card);
+        announce(`${sol.title}: ${sol.answer}`);
+      }
+
+      function renderHistory() {
+        const list = document.getElementById('historyList');
+        list.textContent = '';
+        if (!state.askHistory.length) {
+          list.appendChild(el('li', { class: 'text-[var(--muted-foreground)]', text: 'Your solved questions will appear here.' }));
+          return;
+        }
+        for (const item of state.askHistory) {
+          const btn = el('button', {
+            type: 'button',
+            class: 'w-full text-left p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer transition-colors',
+            onclick: () => {
+              document.getElementById('askInput').value = item.q;
+              runAsk(item.q, false);
+            },
+          }, [
+            el('div', { class: 'truncate font-medium text-[var(--foreground)]', text: item.q }),
+            el('div', { class: 'truncate font-mono text-[var(--muted-foreground)]', text: item.a }),
+          ]);
+          list.appendChild(el('li', {}, btn));
+        }
+      }
+
+      async function runAsk(q, pushHistory = true) {
+        const trimmed = q.trim();
+        if (!trimmed) return;
+        pulseTiger();
+        const btn = document.getElementById('solveBtn');
+        btn.disabled = true;
+        btn.textContent = 'Solving…';
+        try {
+          const sol = await solveUniversal(trimmed);
+          renderSolution(sol, trimmed);
+          if (pushHistory && sol) {
+            state.askHistory = [{ q: trimmed, a: sol.answer }, ...state.askHistory.filter(x => x.q !== trimmed)].slice(0, 25);
+            saveState();
+            renderHistory();
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Solve It';
+        }
+      }
+
+      document.getElementById('askForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        runAsk(document.getElementById('askInput').value);
+      });
+      document.getElementById('askInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          runAsk(e.currentTarget.value);
+        }
+      });
+      document.querySelectorAll('.quick-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = btn.getAttribute('data-q');
+          document.getElementById('askInput').value = q;
+          runAsk(q);
+        });
+      });
+      document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+        state.askHistory = [];
+        saveState();
+        renderHistory();
+      });
+
+      // Tabs with keyboard arrow navigation
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      function switchTab(id) {
+        for (const t of tabs) {
+          const active = t.id === id;
+          t.setAttribute('aria-selected', String(active));
+          t.setAttribute('tabindex', active ? '0' : '-1');
+          const panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !active;
+        }
+        if (id === 'tab-graph') setTimeout(drawGraph, 30);
+      }
+      tabs.forEach((t, idx) => {
+        t.addEventListener('click', () => switchTab(t.id));
+        t.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { const next = tabs[(idx + 1) % tabs.length]; next.focus(); switchTab(next.id); }
+          if (e.key === 'ArrowLeft') { const prev = tabs[(idx - 1 + tabs.length) % tabs.length]; prev.focus(); switchTab(prev.id); }
+        });
+      });
+
+      // ============================================================
+      // 9. SCIENTIFIC CALCULATOR
+      // ============================================================
+      function updateCalcUI(meta = '') {
+        document.getElementById('calcExprDisplay').textContent = state.calcExpr || '0';
+        document.getElementById('calcMetaDisplay').textContent = meta;
+        if (!state.calcExpr) {
+          document.getElementById('calcResultDisplay').textContent = '0';
+          return;
+        }
+        try {
+          const ast = parseAST(state.calcExpr);
+          if (hasLargeInt(ast)) {
+            const big = tryEvalBigInt(ast);
+            if (big !== null) {
+              document.getElementById('calcResultDisplay').textContent = big.toString();
+              document.getElementById('calcMetaDisplay').textContent = 'Exact BigInt';
+              return;
+            }
+          }
+          const v = evalAST(ast, {}, state.angleMode);
+          if (typeof v === 'number' && !Number.isNaN(v)) {
+            document.getElementById('calcResultDisplay').textContent = fmtNum(v);
+          }
+        } catch { /* keep typing */ }
+      }
+
+      function renderCalcTape() {
+        const ul = document.getElementById('calcTape');
+        ul.textContent = '';
+        if (!state.calcHistory.length) {
+          ul.appendChild(el('li', { class: 'text-[var(--muted-foreground)] font-sans', text: 'No calculations yet.' }));
+          return;
+        }
+        for (const item of state.calcHistory) {
+          ul.appendChild(el('li', {
+            class: 'p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:bg-[var(--secondary)]',
+            onclick: () => { state.calcExpr = item.r; updateCalcUI('Loaded result'); },
+          }, [
+            el('div', { class: 'text-[var(--muted-foreground)] break-all', text: item.e }),
+            el('div', { class: 'font-bold text-right break-all', text: `= ${item.r}` }),
+          ]));
+        }
+      }
+
+      function evalCalc(showFracOnly = false) {
+        if (!state.calcExpr.trim()) return;
+        try {
+          const ast = parseAST(state.calcExpr);
+          let out = '';
+          let meta = `${state.angleMode.toUpperCase()}`;
+          if (hasLargeInt(ast)) {
+            const big = tryEvalBigInt(ast);
+            if (big !== null) {
+              out = big.toString();
+              meta = 'Exact BigInt';
+            }
+          }
+          if (!out) {
+            const v = evalAST(ast, {}, state.angleMode);
+            if (Number.isNaN(v)) throw new Error('Undefined result');
+            out = fmtNum(v);
+            const frac = toFraction(v);
+            if (frac) meta = showFracOnly ? `Exact fraction: ${frac}` : `≈ ${frac} (${meta})`;
+            if (showFracOnly && frac) out = frac;
+          }
+          document.getElementById('calcResultDisplay').textContent = out;
+          document.getElementById('calcMetaDisplay').textContent = meta;
+          state.lastAns = out.includes('/') ? String(evalAST(parseAST(out))) : out;
+          state.calcHistory = [{ e: state.calcExpr, r: out }, ...state.calcHistory].slice(0, 30);
+          saveState();
+          renderCalcTape();
+          pulseTiger();
+        } catch (err) {
+          document.getElementById('calcMetaDisplay').textContent = err.message || 'Invalid expression';
+        }
+      }
+
+      document.getElementById('calcKeypad').addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        const val = btn.getAttribute('data-val');
+        const act = btn.getAttribute('data-act');
+        if (val !== null) { state.calcExpr += val; updateCalcUI(); }
+        else if (act === 'clear') { state.calcExpr = ''; updateCalcUI(); }
+        else if (act === 'back') { state.calcExpr = state.calcExpr.slice(0, -1); updateCalcUI(); }
+        else if (act === 'ans') { state.calcExpr += state.lastAns; updateCalcUI(); }
+        else if (act === 'eval') { evalCalc(false); }
+        else if (act === 'frac') { evalCalc(true); }
+        else if (act === 'steps') {
+          if (!state.calcExpr) return;
+          document.getElementById('askInput').value = state.calcExpr;
+          switchTab('tab-ask');
+          runAsk(state.calcExpr);
+        }
+      });
+      document.getElementById('clearTapeBtn').addEventListener('click', () => {
+        state.calcHistory = []; saveState(); renderCalcTape();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (document.getElementById('panel-calc').hidden) return;
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+        if (/[0-9+\-*/().^!%]/.test(e.key) && e.key.length === 1) { state.calcExpr += e.key; updateCalcUI(); }
+        else if (e.key === 'Enter') { e.preventDefault(); evalCalc(false); }
+        else if (e.key === 'Backspace') { state.calcExpr = state.calcExpr.slice(0, -1); updateCalcUI(); }
+        else if (e.key === 'Escape') { state.calcExpr = ''; updateCalcUI(); }
+      });
+
+      // ============================================================
+      // 10. ADVANCED MATH LAB
+      // ============================================================
+      document.querySelectorAll('.lab-switch').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.lab-switch').forEach(b => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          const target = btn.getAttribute('data-lab');
+          document.querySelectorAll('.lab-pane').forEach(p => { p.hidden = p.id !== `lab-${target}`; });
+        });
+      });
+
+      function renderLabBox(containerId, title, answer, steps = [], extra = null) {
+        const box = document.getElementById(containerId);
+        box.textContent = '';
+        box.appendChild(el('div', { class: 'rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-2' }, [
+          el('div', { class: 'text-[var(--muted-foreground)] font-medium', text: title }),
+          el('div', { class: 'text-sm font-bold font-mono tabular-nums break-words', text: answer }),
+          extra,
+          steps.length ? el('ol', { class: 'list-decimal pl-4 space-y-1 text-[var(--foreground)]' }, steps.map(s => el('li', { text: s }))) : null,
+        ]));
+      }
+
+      // Polynomial
+      document.getElementById('solvePolyBtn').addEventListener('click', () => {
+        const a = parseFloat(document.getElementById('polyA').value) || 0;
+        const b = parseFloat(document.getElementById('polyB').value) || 0;
+        const c = parseFloat(document.getElementById('polyC').value) || 0;
+        const d = parseFloat(document.getElementById('polyD').value) || 0;
+        const res = solvePolynomialCoeffs(a, b, c, d);
+        renderLabBox('polyResult', res.title, res.answer, res.steps);
+      });
+      document.getElementById('plotPolyBtn').addEventListener('click', () => {
+        const a = parseFloat(document.getElementById('polyA').value) || 0;
+        const b = parseFloat(document.getElementById('polyB').value) || 0;
+        const c = parseFloat(document.getElementById('polyC').value) || 0;
+        const d = parseFloat(document.getElementById('polyD').value) || 0;
+        document.getElementById('plotEq1').value = `${a}*x^3 + ${b}*x^2 + ${c}*x + ${d}`;
+        switchTab('tab-graph');
+        drawGraph();
+      });
+
+      // 2x2 system
+      document.getElementById('solveSysBtn').addEventListener('click', () => {
+        const res = solve2x2System(
+          parseFloat(document.getElementById('sysA1').value) || 0,
+          parseFloat(document.getElementById('sysB1').value) || 0,
+          parseFloat(document.getElementById('sysC1').value) || 0,
+          parseFloat(document.getElementById('sysA2').value) || 0,
+          parseFloat(document.getElementById('sysB2').value) || 0,
+          parseFloat(document.getElementById('sysC2').value) || 0,
+        );
+        renderLabBox('sysResult', '2×2 Linear System', res.answer, res.steps);
+      });
+
+      // Calculus Lab
+      document.getElementById('doDerivBtn').addEventListener('click', () => {
+        try {
+          const expr = document.getElementById('calcFuncInput').value;
+          const x0 = parseFloat(document.getElementById('calcA').value) || 0;
+          const ast = parseAST(expr);
+          const simp = simplifyAST(diffAST(ast, 'x'));
+          const y0 = evalAST(ast, { x: x0 }, 'rad');
+          const m = evalAST(simp, { x: x0 }, 'rad');
+          const intercept = y0 - m * x0;
+          renderLabBox('calculusResult', 'Symbolic Derivative & Tangent Line', `f'(x) = ${astToStr(simp)}`, [
+            `At x = ${fmtNum(x0)}: f(${fmtNum(x0)}) = ${fmtNum(y0)}`,
+            `Slope f'(${fmtNum(x0)}) = ${fmtNum(m)}`,
+            `Tangent line: y = ${fmtNum(m)}x ${intercept >= 0 ? '+' : '−'} ${fmtNum(Math.abs(intercept))}`,
+          ]);
+        } catch (err) { renderLabBox('calculusResult', 'Error', err.message); }
+      });
+      document.getElementById('doIntegBtn').addEventListener('click', () => {
+        try {
+          const expr = document.getElementById('calcFuncInput').value;
+          const a = parseFloat(document.getElementById('calcA').value) || 0;
+          const b = parseFloat(document.getElementById('calcB').value) || 0;
+          const ast = parseAST(expr);
+          const val = simpsonIntegrate((x) => evalAST(ast, { x }, 'rad'), a, b, 600);
+          const frac = toFraction(val);
+          renderLabBox('calculusResult', `Definite Integral ∫[${fmtNum(a)}, ${fmtNum(b)}]`, `≈ ${fmtNum(val, 10)}${frac ? ` (= ${frac})` : ''}`, [
+            `Function: f(x) = ${astToStr(ast)}`,
+            `Computed via Simpson’s rule (600 subintervals).`,
+          ]);
+        } catch (err) { renderLabBox('calculusResult', 'Error', err.message); }
+      });
+      document.getElementById('doLimitBtn').addEventListener('click', () => {
+        try {
+          const expr = document.getElementById('calcFuncInput').value;
+          const a = parseFloat(document.getElementById('calcA').value) || 0;
+          const ast = parseAST(expr);
+          const fn = (x) => evalAST(ast, { x }, 'rad');
+          const l = fn(a - 1e-6), r = fn(a + 1e-6);
+          const ok = Number.isFinite(l) && Number.isFinite(r) && Math.abs(l - r) < 1e-3;
+          renderLabBox('calculusResult', `Limit as x → ${fmtNum(a)}`, ok ? `≈ ${fmtNum((l + r) / 2, 7)}` : 'Does not exist / diverges', [
+            `Left limit: ${fmtNum(l, 8)}`,
+            `Right limit: ${fmtNum(r, 8)}`,
+          ]);
+        } catch (err) { renderLabBox('calculusResult', 'Error', err.message); }
+      });
+      document.getElementById('doPlotCalcBtn').addEventListener('click', () => {
+        document.getElementById('plotEq1').value = document.getElementById('calcFuncInput').value;
+        document.getElementById('showDerivCheck').checked = true;
+        document.getElementById('showShadeCheck').checked = true;
+        document.getElementById('shadeA').value = document.getElementById('calcA').value;
+        document.getElementById('shadeB').value = document.getElementById('calcB').value;
+        switchTab('tab-graph');
+        drawGraph();
+      });
+
+      // Matrix Lab
+      function renderMatrixInputs() {
+        const sz = state.matSize;
+        for (const [id, mat] of [['matrixAGrid', state.matA], ['matrixBGrid', state.matB]]) {
+          const g = document.getElementById(id);
+          g.textContent = '';
+          g.style.gridTemplateColumns = `repeat(${sz}, minmax(0, 1fr))`;
+          for (let r = 0; r < sz; r++) {
+            for (let c = 0; c < sz; c++) {
+              const inp = el('input', {
+                type: 'number', step: 'any', class: 'matrix-cell', value: mat[r][c],
+                'aria-label': `${id === 'matrixAGrid' ? 'A' : 'B'} row ${r + 1} col ${c + 1}`,
+                oninput: (ev) => { mat[r][c] = parseFloat(ev.target.value) || 0; },
+              });
+              g.appendChild(inp);
+            }
+          }
+        }
+      }
+      function getSubMat(mat) {
+        return mat.slice(0, state.matSize).map(row => row.slice(0, state.matSize));
+      }
+      document.querySelectorAll('.mat-size-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mat-size-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          state.matSize = parseInt(btn.getAttribute('data-size'), 10);
+          renderMatrixInputs();
+        });
+      });
+      document.querySelectorAll('.mat-op-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const op = btn.getAttribute('data-op');
+          const A = getSubMat(state.matA), B = getSubMat(state.matB);
+          if (op === 'detA') renderLabBox('matrixResult', 'Determinant of A', `det(A) = ${fmtNum(matDet(A))}`, [`Trace(A) = ${fmtNum(A.reduce((s, r, i) => s + r[i], 0))}`]);
+          else if (op === 'transA') renderLabBox('matrixResult', 'Transpose Aᵀ', 'Rows and columns swapped', [], formatMatNode(matTrans(A)));
+          else if (op === 'invA') {
+            const inv = matInv(A);
+            renderLabBox('matrixResult', 'Inverse A⁻¹', inv ? `det(A) = ${fmtNum(matDet(A))}` : 'Matrix is singular (det = 0)', [], inv ? formatMatNode(inv) : null);
+          } else if (op === 'eigenA') {
+            if (A.length !== 2) return renderLabBox('matrixResult', 'Eigenvalues', 'Switch to 2×2 for closed-form eigenvalues.');
+            const tr = A[0][0] + A[1][1], det = matDet(A), disc = tr * tr - 4 * det;
+            const ans = disc >= 0 ? `λ₁ = ${fmtNum((tr + Math.sqrt(disc)) / 2)},  λ₂ = ${fmtNum((tr - Math.sqrt(disc)) / 2)}` : `λ = ${fmtNum(tr / 2)} ± ${fmtNum(Math.sqrt(-disc) / 2)}i`;
+            renderLabBox('matrixResult', '2×2 Eigenvalues', ans, [`Characteristic eq: λ² − (${fmtNum(tr)})λ + (${fmtNum(det)}) = 0`]);
+          } else if (op === 'add') renderLabBox('matrixResult', 'Matrix A + B', 'Sum', [], formatMatNode(matAdd(A, B, 1)));
+          else if (op === 'sub') renderLabBox('matrixResult', 'Matrix A − B', 'Difference', [], formatMatNode(matAdd(A, B, -1)));
+          else if (op === 'mul') renderLabBox('matrixResult', 'Matrix A × B', 'Product', [], formatMatNode(matMul(A, B)));
+        });
+      });
+
+      // Stats Lab (with inline SVG bar chart!)
+      document.getElementById('runStatsBtn').addEventListener('click', () => {
+        const nums = document.getElementById('statsInput').value.match(/-?\d+(?:\.\d+)?/g)?.map(Number) || [];
+        if (nums.length < 2) return renderLabBox('statsResult', 'Error', 'Enter at least 2 numbers.');
+        const st = analyzeStats(nums);
+        const w = 320, h = 95, maxV = Math.max(...st.sorted.map(Math.abs), 1);
+        const bw = Math.max(8, (w - 20) / st.sorted.length - 4);
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        svg.setAttribute('class', 'w-full max-w-[360px] block');
+        st.sorted.forEach((v, i) => {
+          const bh = Math.max(4, (Math.abs(v) / maxV) * (h - 24));
+          const rect = document.createElementNS(svgNS, 'rect');
+          rect.setAttribute('x', String(10 + i * (bw + 4)));
+          rect.setAttribute('y', String(h - 18 - bh));
+          rect.setAttribute('width', String(bw));
+          rect.setAttribute('height', String(bh));
+          rect.setAttribute('rx', '3');
+          rect.setAttribute('fill', 'var(--chart-1)');
+          svg.appendChild(rect);
+        });
+        const baseline = document.createElementNS(svgNS, 'line');
+        baseline.setAttribute('x1', '8'); baseline.setAttribute('x2', String(w - 8));
+        baseline.setAttribute('y1', String(h - 18)); baseline.setAttribute('y2', String(h - 18));
+        baseline.setAttribute('stroke', 'var(--border)');
+        svg.appendChild(baseline);
+        renderLabBox('statsResult', `Summary (n = ${st.n})`, `Mean ${fmtNum(st.mean)} · Median ${fmtNum(st.median)} · σ ${fmtNum(st.popStd)}`, [
+          `Sum: ${fmtNum(st.sum)} | Min: ${fmtNum(st.min)} | Max: ${fmtNum(st.max)} | Range: ${fmtNum(st.range)}`,
+          `Mode: ${st.modes.length ? st.modes.join(', ') : 'None'}`,
+          `Sample Std (s): ${fmtNum(st.sampStd)} | Pop Variance (σ²): ${fmtNum(st.popVar)}`,
+        ], svg);
+      });
+
+      // Number Theory Lab
+      document.getElementById('ntFactorsBtn').addEventListener('click', () => {
+        const n = Math.floor(Math.abs(parseFloat(document.getElementById('ntN').value) || 0));
+        if (n < 2) return renderLabBox('ntResult', 'Prime Factors', 'Enter an integer ≥ 2.');
+        const fs = primeFactors(n);
+        const map = new Map();
+        fs.forEach(p => map.set(p, (map.get(p) || 0) + 1));
+        const expr = [...map.entries()].map(([p, c]) => c > 1 ? `${p}^${c}` : `${p}`).join(' × ');
+        const divs = [...map.values()].reduce((a, c) => a * (c + 1), 1);
+        renderLabBox('ntResult', `Number ${n}`, isPrime(n) ? `${n} is PRIME` : expr, [`Total divisors: ${divs}`, `Expanded factors: ${fs.join(' × ')}`]);
+      });
+      document.getElementById('ntGcdBtn').addEventListener('click', () => {
+        const a = Math.abs(parseInt(document.getElementById('ntN').value, 10) || 0);
+        const b = Math.abs(parseInt(document.getElementById('ntM').value, 10) || 0);
+        renderLabBox('ntResult', `GCD & LCM of (${a}, ${b})`, `GCD = ${gcd(a, b)}  |  LCM = ${lcm(a, b)}`);
+      });
+      document.getElementById('ntCombBtn').addEventListener('click', () => {
+        try {
+          const n = parseInt(document.getElementById('ntN').value, 10);
+          const r = parseInt(document.getElementById('ntM').value, 10);
+          if (n > 200 || n < 0) return renderLabBox('ntResult', 'Combinatorics', 'Keep 0 ≤ n ≤ 200 for fast exact BigInt output.');
+          const nF = factBig(n);
+          const out = [`${n}! = ${nF.toString().slice(0, 48)}${nF.toString().length > 48 ? `… (${nF.toString().length} digits)` : ''}`];
+          if (r >= 0 && r <= n) {
+            const nPr = nF / factBig(n - r);
+            const nCr = nPr / factBig(r);
+            renderLabBox('ntResult', `n = ${n}, r = ${r}`, `nCr = ${nCr.toString()}`, [`nPr = ${nPr.toString()}`, ...out]);
+          } else {
+            renderLabBox('ntResult', `Factorial ${n}!`, out[0], ['Set 0 ≤ r ≤ n to also compute nPr and nCr.']);
+          }
+        } catch (err) { renderLabBox('ntResult', 'Error', err.message); }
+      });
+
+      // ============================================================
+      // 11. INTERACTIVE 2D GRAPH PLOTTER (HIGH-DPI + THEME SYNC)
+      // ============================================================
+      const canvas = document.getElementById('graphCanvas');
+      const ctx = canvas.getContext('2d');
+      let hoverPos = null;
+      let dragging = false, dragStart = null;
+
+      function cssVar(name, fallback) {
+        const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return v || fallback;
+      }
+
+      function drawGraph() {
+        if (!canvas || !canvas.offsetParent) return;
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const W = rect.width, H = rect.height;
+        const { cx, cy, scale } = state.graphView;
+        const toSX = (x) => W / 2 + (x - cx) * scale;
+        const toSY = (y) => H / 2 - (y - cy) * scale;
+        const toMX = (sx) => cx + (sx - W / 2) / scale;
+
+        // Live theme-aware colors
+        const bg = cssVar('--background', '#ffffff');
+        const fg = cssVar('--foreground', '#111827');
+        const muted = cssVar('--muted-foreground', '#6b7280');
+        const border = cssVar('--border', '#e5e7eb');
+        const c1 = cssVar('--chart-1', '#ea580c');
+        const c2 = cssVar('--chart-2', '#2563eb');
+        const c3 = cssVar('--chart-3', '#16a34a');
+
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Adaptive grid step
+        let step = 1;
+        while (step * scale < 38) step *= 2;
+        while (step * scale > 110) step /= 2;
+        const xMin = toMX(0), xMax = toMX(W);
+        const yMin = cy - H / (2 * scale), yMax = cy + H / (2 * scale);
+
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = border;
+        ctx.globalAlpha = 0.45;
+        ctx.beginPath();
+        for (let gx = Math.floor(xMin / step) * step; gx <= xMax; gx += step) {
+          const sx = toSX(gx); ctx.moveTo(sx, 0); ctx.lineTo(sx, H);
+        }
+        for (let gy = Math.floor(yMin / step) * step; gy <= yMax; gy += step) {
+          const sy = toSY(gy); ctx.moveTo(0, sy); ctx.lineTo(W, sy);
+        }
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        // Axes
+        ctx.strokeStyle = muted;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        const ox = toSX(0), oy = toSY(0);
+        if (oy >= 0 && oy <= H) { ctx.moveTo(0, oy); ctx.lineTo(W, oy); }
+        if (ox >= 0 && ox <= W) { ctx.moveTo(ox, 0); ctx.lineTo(ox, H); }
+        ctx.stroke();
+
+        // Axis tick labels
+        ctx.fillStyle = muted;
+        ctx.font = '12px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'center';
+        for (let gx = Math.floor(xMin / step) * step; gx <= xMax; gx += step) {
+          if (Math.abs(gx) < 1e-9) continue;
+          const sx = toSX(gx);
+          const ly = Math.min(H - 6, Math.max(14, oy + 14));
+          ctx.fillText(fmtNum(gx, 4), sx, ly);
+        }
+        ctx.textAlign = 'right';
+        for (let gy = Math.floor(yMin / step) * step; gy <= yMax; gy += step) {
+          if (Math.abs(gy) < 1e-9) continue;
+          const sy = toSY(gy);
+          const lx = Math.max(30, Math.min(W - 6, ox - 6));
+          ctx.fillText(fmtNum(gy, 4), lx, sy + 4);
+        }
+
+        // Compile functions
+        const eqs = [
+          { str: document.getElementById('plotEq1').value, color: c1, name: 'f' },
+          { str: document.getElementById('plotEq2').value, color: c2, name: 'g' },
+          { str: document.getElementById('plotEq3').value, color: c3, name: 'h' },
+        ];
+        const compiled = [];
+        for (const eq of eqs) {
+          if (!eq.str.trim()) continue;
+          try {
+            const ast = parseAST(eq.str);
+            compiled.push({ ...eq, ast, fn: (x) => evalAST(ast, { x }, 'rad') });
+          } catch { /* ignore invalid while typing */ }
+        }
+
+        // Optional shaded integral for f(x)
+        const shadeOn = document.getElementById('showShadeCheck').checked;
+        let infoText = '';
+        if (shadeOn && compiled[0]?.name === 'f') {
+          const sa = parseFloat(document.getElementById('shadeA').value) || 0;
+          const sb = parseFloat(document.getElementById('shadeB').value) || 0;
+          const lo = Math.min(sa, sb), hi = Math.max(sa, sb);
+          if (hi > lo) {
+            ctx.fillStyle = c1;
+            ctx.globalAlpha = 0.18;
+            ctx.beginPath();
+            ctx.moveTo(toSX(lo), toSY(0));
+            const steps = 160;
+            for (let i = 0; i <= steps; i++) {
+              const x = lo + (hi - lo) * (i / steps);
+              const y = compiled[0].fn(x);
+              if (Number.isFinite(y)) ctx.lineTo(toSX(x), toSY(y));
+            }
+            ctx.lineTo(toSX(hi), toSY(0));
+            ctx.closePath();
+            ctx.fill();
+            ctx.globalAlpha = 1;
+            const area = simpsonIntegrate(compiled[0].fn, sa, sb, 400);
+            infoText = `Shaded ∫[${fmtNum(sa)}, ${fmtNum(sb)}] f(x) dx ≈ ${fmtNum(area, 7)}`;
+          }
+        }
+
+        // Plot curves
+        const plotCurve = (fn, color, dashed = false) => {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = dashed ? 1.8 : 2.3;
+          ctx.setLineDash(dashed ? [6, 5] : []);
+          ctx.beginPath();
+          let started = false, prevY = null;
+          for (let sx = 0; sx <= W; sx += 1.5) {
+            const x = toMX(sx);
+            const y = fn(x);
+            if (!Number.isFinite(y) || Math.abs(y) > 1e5) { started = false; prevY = null; continue; }
+            const sy = toSY(y);
+            if (!started || (prevY !== null && Math.abs(sy - prevY) > H * 1.2)) {
+              ctx.moveTo(sx, sy); started = true;
+            } else {
+              ctx.lineTo(sx, sy);
+            }
+            prevY = sy;
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+        };
+
+        for (const item of compiled) plotCurve(item.fn, item.color, false);
+
+        // Optional f'(x) dashed curve
+        if (document.getElementById('showDerivCheck').checked && compiled[0]?.name === 'f') {
+          try {
+            const dAst = simplifyAST(diffAST(compiled[0].ast, 'x'));
+            plotCurve((x) => evalAST(dAst, { x }, 'rad'), fg, true);
+            infoText += (infoText ? '   •   ' : '') + `Dashed: f'(x) = ${astToStr(dAst)}`;
+          } catch { /* ignore */ }
+        }
+
+        // Crosshair hover
+        if (hoverPos && compiled.length) {
+          const mx = toMX(hoverPos.x);
+          ctx.strokeStyle = muted;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.moveTo(hoverPos.x, 0); ctx.lineTo(hoverPos.x, H); ctx.stroke();
+          ctx.setLineDash([]);
+          const parts = [`x = ${fmtNum(mx, 5)}`];
+          for (const item of compiled) {
+            const y = item.fn(mx);
+            if (Number.isFinite(y)) {
+              const sy = toSY(y);
+              if (sy >= 0 && sy <= H) {
+                ctx.fillStyle = item.color;
+                ctx.beginPath(); ctx.arc(hoverPos.x, sy, 4.5, 0, Math.PI * 2); ctx.fill();
+              }
+              parts.push(`${item.name}(x) = ${fmtNum(y, 5)}`);
+            }
+          }
+          document.getElementById('graphReadout').textContent = parts.join('   ');
+        }
+        document.getElementById('graphStats').textContent = infoText;
+      }
+
+      document.getElementById('plotDrawBtn').addEventListener('click', drawGraph);
+      ['showDerivCheck', 'showShadeCheck', 'shadeA', 'shadeB', 'plotEq1', 'plotEq2', 'plotEq3'].forEach(id => {
+        document.getElementById(id).addEventListener('change', drawGraph);
+      });
+      document.getElementById('zoomInBtn').addEventListener('click', () => { state.graphView.scale *= 1.35; drawGraph(); });
+      document.getElementById('zoomOutBtn').addEventListener('click', () => { state.graphView.scale /= 1.35; drawGraph(); });
+      document.getElementById('zoomResetBtn').addEventListener('click', () => { state.graphView = { cx: 0, cy: 0, scale: 42 }; drawGraph(); });
+
+      canvas.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        dragStart = { x: e.clientX, y: e.clientY, cx: state.graphView.cx, cy: state.graphView.cy };
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        const r = canvas.getBoundingClientRect();
+        hoverPos = { x: e.clientX - r.left, y: e.clientY - r.top };
+        if (dragging && dragStart) {
+          state.graphView.cx = dragStart.cx - (e.clientX - dragStart.x) / state.graphView.scale;
+          state.graphView.cy = dragStart.cy + (e.clientY - dragStart.y) / state.graphView.scale;
+        }
+        drawGraph();
+      });
+      canvas.addEventListener('pointerup', () => { dragging = false; dragStart = null; });
+      canvas.addEventListener('pointerleave', () => { hoverPos = null; dragging = false; drawGraph(); });
+      window.addEventListener('resize', drawGraph);
+      window.addEventListener('themechange', drawGraph);
+
+      // ============================================================
+      // 12. UNITS, BASES & FORMULA LIBRARY
+      // ============================================================
+      function populateUnitSelects() {
+        const cat = document.getElementById('unitCat').value;
+        const keys = Object.keys(UNIT_DATA[cat]);
+        const fromSel = document.getElementById('unitFrom');
+        const toSel = document.getElementById('unitTo');
+        fromSel.textContent = ''; toSel.textContent = '';
+        keys.forEach(k => {
+          fromSel.appendChild(el('option', { value: k, text: k }));
+          toSel.appendChild(el('option', { value: k, text: k }));
+        });
+        if (keys.length > 1) toSel.selectedIndex = cat === 'length' ? 4 : 1;
+        updateUnitOutput();
+      }
+      function updateUnitOutput() {
+        const cat = document.getElementById('unitCat').value;
+        const val = parseFloat(document.getElementById('unitVal').value) || 0;
+        const from = document.getElementById('unitFrom').value;
+        const to = document.getElementById('unitTo').value;
+        const res = convertUnit(cat, val, from, to);
+        document.getElementById('unitOutput').textContent = `${fmtNum(val)} ${from}  =  ${fmtNum(res)} ${to}`;
+      }
+      document.getElementById('unitCat').addEventListener('change', populateUnitSelects);
+      ['unitVal', 'unitFrom', 'unitTo'].forEach(id => document.getElementById(id).addEventListener('input', updateUnitOutput));
+
+      // Base converter (BigInt safe)
+      function syncBases(srcId, radix) {
+        const raw = document.getElementById(srcId).value.trim().replace(/^0[bxo]/i, '');
+        if (!raw) return;
+        try {
+          let val;
+          if (radix === 10) val = BigInt(raw);
+          else if (radix === 2) val = BigInt('0b' + raw);
+          else if (radix === 8) val = BigInt('0o' + raw);
+          else val = BigInt('0x' + raw);
+          if (srcId !== 'baseDec') document.getElementById('baseDec').value = val.toString(10);
+          if (srcId !== 'baseBin') document.getElementById('baseBin').value = val.toString(2);
+          if (srcId !== 'baseOct') document.getElementById('baseOct').value = val.toString(8);
+          if (srcId !== 'baseHex') document.getElementById('baseHex').value = val.toString(16).toUpperCase();
+        } catch { /* ignore while typing */ }
+      }
+      document.getElementById('baseDec').addEventListener('input', () => syncBases('baseDec', 10));
+      document.getElementById('baseBin').addEventListener('input', () => syncBases('baseBin', 2));
+      document.getElementById('baseOct').addEventListener('input', () => syncBases('baseOct', 8));
+      document.getElementById('baseHex').addEventListener('input', () => syncBases('baseHex', 16));
+
+      function renderFormulas(filter = '') {
+        const grid = document.getElementById('formulaGrid');
+        grid.textContent = '';
+        const q = filter.toLowerCase();
+        const items = FORMULAS.filter(f => !q || f.name.toLowerCase().includes(q) || f.cat.toLowerCase().includes(q) || f.eq.toLowerCase().includes(q));
+        for (const f of items) {
+          grid.appendChild(el('button', {
+            type: 'button',
+            class: 'text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] space-y-1 cursor-pointer transition-colors',
+            onclick: () => {
+              document.getElementById('askInput').value = f.ex;
+              switchTab('tab-ask');
+              runAsk(f.ex);
+            },
+          }, [
+            el('div', { class: 'text-xs text-[var(--muted-foreground)]', text: `${f.cat} · ${f.name}` }),
+            el('div', { class: 'font-mono text-xs font-semibold break-words', text: f.eq }),
+            el('div', { class: 'text-xs', style: 'color:#ea580c', text: 'Try example →' }),
+          ]));
+        }
+      }
+      document.getElementById('formulaSearch').addEventListener('input', (e) => renderFormulas(e.target.value));
+
+      // ============================================================
+      // 13. SETTINGS DIALOG (Native <dialog> + closedby fallback)
+      // ============================================================
+      const settingsDialog = document.getElementById('settingsDialog');
+      function updateModeIndicators() {
+        document.getElementById('angleToggleHeader').textContent = state.angleMode.toUpperCase();
+        const badge = document.getElementById('engineBadge');
+        if (state.apiKey && state.apiKey.trim().length > 15) badge.textContent = 'Offline + Gemini Live AI';
+        else if (state.enableWiki) badge.textContent = 'Offline + Wikipedia';
+        else badge.textContent = 'Offline Engine';
+      }
+
+      document.getElementById('angleToggleHeader').addEventListener('click', () => {
+        state.angleMode = state.angleMode === 'deg' ? 'rad' : 'deg';
+        saveState();
+        updateModeIndicators();
+        updateCalcUI();
+      });
+      document.getElementById('openSettingsBtn').addEventListener('click', () => {
+        document.getElementById('settingAngle').value = state.angleMode;
+        document.getElementById('settingPrecision').value = String(state.precision);
+        document.getElementById('settingWiki').checked = state.enableWiki;
+        document.getElementById('settingApiKey').value = state.apiKey;
+        settingsDialog.showModal();
+      });
+      settingsDialog.addEventListener('close', () => {
+        const val = settingsDialog.returnValue;
+        settingsDialog.returnValue = ''; // Prevent stale returnValue on Esc
+        if (val === 'save') {
+          state.angleMode = document.getElementById('settingAngle').value;
+          state.precision = parseInt(document.getElementById('settingPrecision').value, 10) || 10;
+          state.enableWiki = document.getElementById('settingWiki').checked;
+          state.apiKey = document.getElementById('settingApiKey').value.trim();
+          saveState();
+          updateModeIndicators();
+          updateCalcUI();
+          updateUnitOutput();
+        }
+      });
+
+      // Fallback light dismiss where closedby is unsupported (e.g., Safari)
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, d) => {
+          const r = d.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        settingsDialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, settingsDialog); });
+        settingsDialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e, settingsDialog)) settingsDialog.close(); });
+      }
+
+      // ============================================================
+      // 14. INITIALIZE
+      // ============================================================
+      updateModeIndicators();
+      renderHistory();
+      renderCalcTape();
+      renderMatrixInputs();
+      populateUnitSelects();
+      renderFormulas();
+      // Show a welcoming solved example immediately on launch
+      runAsk('solve 2x^2 - 5x - 3 = 0', false);
+    })();
+  </script>
+</body>
+</html>
