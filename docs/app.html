@@ -459,27 +459,30 @@
     <!-- Top Header -->
     <header class="flex flex-wrap items-center justify-between gap-3 pb-3">
       <div class="flex items-center gap-3 min-w-0">
-        <div id="tigerMascot" class="shrink-0 w-11 h-11 rounded-xl flex items-center justify-center border border-[var(--border)] bg-[var(--card)]" aria-hidden="true">
-          <!-- Custom Inline SVG Tiger Emblem -->
-          <svg viewBox="0 0 64 64" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="15" cy="17" r="8" fill="#ea580c"/>
-            <circle cx="15" cy="17" r="4" fill="#fde68a"/>
-            <circle cx="49" cy="17" r="8" fill="#ea580c"/>
-            <circle cx="49" cy="17" r="4" fill="#fde68a"/>
-            <ellipse cx="32" cy="34" rx="22" ry="20" fill="#f97316"/>
-            <path d="M16 41c4 9 11 12 16 12s12-3 16-12c-5 2-10-1-16-1s-11 3-16 1Z" fill="#fef3c7"/>
-            <!-- Tiger forehead stripes -->
-            <path d="M32 14v8M26 16l2.5 5M38 16l-2.5 5" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round"/>
-            <!-- Cheek stripes -->
-            <path d="M11 30l7 2M10 36l7 0.5M53 30l-7 2M54 36l-7 0.5" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round"/>
-            <!-- Eyes -->
-            <ellipse cx="23.5" cy="31" rx="3.2" ry="3.5" fill="#1c1917"/>
-            <circle cx="24.5" cy="29.8" r="1.1" fill="#ffffff"/>
-            <ellipse cx="40.5" cy="31" rx="3.2" ry="3.5" fill="#1c1917"/>
-            <circle cx="41.5" cy="29.8" r="1.1" fill="#ffffff"/>
-            <!-- Nose & smile -->
-            <path d="M28 38.5h8l-4 4.5-4-4.5Z" fill="#1c1917"/>
-            <path d="M32 43c0 2.5-2.5 4.2-5 3.6M32 43c0 2.5 2.5 4.2 5 3.6" stroke="#1c1917" stroke-width="2.1" stroke-linecap="round"/>
+        <div id="tigerMascot" class="shrink-0 w-11 h-11 rounded-xl flex items-center justify-center" aria-hidden="true">
+          <!-- Custom Inline SVG BrightMath Logo -->
+          <svg viewBox="0 0 64 64" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bmGrad" x1="0" y1="64" x2="64" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#d9460c"/>
+                <stop offset="100%" stop-color="#fbb024"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bmGrad)"/>
+            <rect x="3" y="3" width="58" height="58" rx="13" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.2"/>
+            <!-- 2x2 calculator tiles -->
+            <rect x="11" y="11" width="19" height="19" rx="5.5" fill="#ffffff" fill-opacity="0.24"/>
+            <rect x="34" y="11" width="19" height="19" rx="5.5" fill="#ffffff" fill-opacity="0.24"/>
+            <rect x="11" y="34" width="19" height="19" rx="5.5" fill="#ffffff" fill-opacity="0.24"/>
+            <rect x="34" y="34" width="19" height="19" rx="5.5" fill="#ffffff"/>
+            <!-- + -->
+            <path d="M20.5 16.2v8.6M16.2 20.5h8.6" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <!-- − -->
+            <path d="M39.2 20.5h8.6" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <!-- × -->
+            <path d="M17.3 40.3l6.4 6.4M23.7 40.3l-6.4 6.4" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <!-- = -->
+            <path d="M39.2 41.3h8.6M39.2 45.7h8.6" stroke="#dc480e" stroke-width="3" stroke-linecap="round"/>
           </svg>
         </div>
         <div class="min-w-0">

@@ -5,9 +5,9 @@ A fast, offline-first Android math and reference app built with a self-contained
 ## Download
 
 - **[One-Click Download Page (BrightMath.apk + Live Web Preview)](https://vtamim068-a11y.github.io/BrightMath/)**
-- **[Direct APK Download (`BrightMath.apk`, v1.0.0 — 117 KB)](https://github.com/vtamim068-a11y/BrightMath/raw/main/BrightMath.apk)**
+- **[Direct APK Download (`BrightMath.apk`, v1.0.1 — 113 KB)](https://github.com/vtamim068-a11y/BrightMath/raw/main/BrightMath.apk)**
 - Or browse on GitHub: [BrightMath.apk](https://github.com/vtamim068-a11y/BrightMath/blob/main/BrightMath.apk)
-- SHA-256: `67773296ba427851d0eb472be3dfe49c7d29ab3fe834abb7b933ec9a4d381e23`
+- SHA-256: `0e5ed5dee1f805595c31e8a7e76b88306531e4208e380ef21754e66620041df9`
 
 > **Install note:** Because this APK is self-signed rather than distributed through Google Play, Android will ask you to allow **"Install unknown apps"** for your browser or file manager.
 
